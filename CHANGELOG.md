@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 — Phase 1 Foundation
+## 0.1.0 — Phase 1 Foundation (complete — 2026-12-14)
+
+Merged to `main` via [PR #1](https://github.com/katrusiafritzky/forever-in-my-heart/pull/1). Next: Phase 2 voice record → save → reopen → play → export.
 
 - Scaffold Expo SDK 58 (React Native) with Expo Router and TypeScript at repo root.
 - Brand tokens: Signature Sage, Deep Forest, Warm Ivory, Muted Gold, Warm Charcoal; optional Dusty Rose unused in UI chrome.

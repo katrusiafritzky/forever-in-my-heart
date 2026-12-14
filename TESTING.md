@@ -1,5 +1,7 @@
 # Testing — Phase 1
 
+Phase 1 Foundation accepted and merged to `main` on **2026-12-14**. Retest these commands on `main` after doc updates; Phase 2 will add media acceptance tests.
+
 ## Commands run in this environment
 
 | Command | Expected | Result |

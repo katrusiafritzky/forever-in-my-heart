@@ -2,9 +2,9 @@
 
 Private home for authentic memories. **Your Story Matters.** / **Because love never says goodbye.**
 
-This repository is the **Phase 1 Foundation** shell: Expo + Router + TypeScript, brand tokens, accessible navigation, Welcome / Home / Our Story, local accessibility settings, and clearly labeled placeholders for later phases. **No cloud, billing, or real media capture.**
+**Phase 1 Foundation is complete** (merged 2026-12-14). This repo is an Expo + Router + TypeScript shell with brand tokens, accessible navigation, Welcome / Home / Our Story, local accessibility settings, and clearly labeled placeholders. **No cloud, billing, or real media capture yet** — Phase 2 starts with the voice record → export milestone.
 
-Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html).
+Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html). Progress: [`DEVELOPMENT_PROGRESS.md`](DEVELOPMENT_PROGRESS.md).
 
 ## Requirements
 
@@ -23,19 +23,19 @@ npm run typecheck      # TypeScript
 npm run lint           # ESLint via expo lint
 ```
 
-Do **not** run EAS cloud builds or paid services for Phase 1.
+Do **not** run EAS cloud builds or paid services unless the founder approves spend.
 
-## What’s in Phase 1
+## What’s shipped (Phase 1 complete)
 
 | Area | Status |
 |---|---|
-| Welcome (brand, local demo, accessibility entry) | Built — sign-in stub disabled |
-| Home (shortcuts, synthetic recent memories, backup placeholder) | Built — quick record is a stub |
-| Tabs: Home · Memories · Create · Loved Ones · Account | Built |
-| Our Story & Inspiration | Built — consented founder story still placeholder |
-| Settings (text size, contrast, reduced motion) | Built locally — captions / deletion stubs |
+| Welcome (brand, local demo, accessibility entry) | Complete — sign-in stub disabled |
+| Home (shortcuts, synthetic recent memories, backup placeholder) | Complete — quick record is a stub |
+| Tabs: Home · Memories · Create · Loved Ones · Account | Complete |
+| Our Story & Inspiration | Complete — consented founder story still placeholder |
+| Settings (text size, contrast, reduced motion) | Complete locally — captions / deletion stubs |
 | Phase 2+ feature screens | Reachable placeholders only |
-| Voice record / save / play / export | **Not built** (Phase 2) |
+| Voice record / save / play / export | **Next (Phase 2)** |
 | Auth, cloud backup, payments | **Not built** |
 
 ## Docs

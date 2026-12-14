@@ -35,3 +35,8 @@
 
 **Decision:** Screens depend on `MemoryRepository`; Phase 1 uses in-memory synthetic fixtures so Phase 2 can swap SQLite + document storage without rewriting UI.  
 **Date:** 2026-12-14.
+
+## D-008 — Phase 1 complete; proceed to Phase 2
+
+**Decision:** Founder accepted Phase 1 (“finish it off”). PR #1 merged to `main` on 2026-12-14. Next work is Phase 2 voice record → save → reopen → play → export only.  
+**Date:** 2026-12-14 (founder directed).

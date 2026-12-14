@@ -1,5 +1,6 @@
 import { letterRepository } from '@/lib/letter/LetterRepository';
 import { photoRepository } from '@/lib/photo/PhotoRepository';
+import { soundtrackRepository } from '@/lib/soundtrack/SoundtrackRepository';
 import { videoRepository } from '@/lib/video/VideoRepository';
 import { voiceRepository } from '@/lib/voice/VoiceRepository';
 
@@ -7,18 +8,19 @@ import { SyntheticMemoryRepository } from './SyntheticMemoryRepository';
 import type { BackupStatus, Memory, MemoryRepository } from './types';
 
 /**
- * Phase 2A–2D: merges durable voice + video + photos + letters with synthetic fixtures.
+ * Phase 2A–2E: merges durable voice + video + photos + letters + soundtrack with synthetic fixtures.
  * Cloud remains disconnected.
  */
 export class LocalMemoryRepository implements MemoryRepository {
   private synthetic = new SyntheticMemoryRepository();
 
   async listRecent(limit = 10): Promise<Memory[]> {
-    const [voices, videos, photos, letters] = await Promise.all([
+    const [voices, videos, photos, letters, collections] = await Promise.all([
       voiceRepository.list(),
       videoRepository.list(),
       photoRepository.listPhotos(),
       letterRepository.list(),
+      soundtrackRepository.listCollections(),
     ]);
     const voiceMemories: Memory[] = voices.map((v) => ({
       id: v.id,
@@ -73,19 +75,33 @@ export class LocalMemoryRepository implements MemoryRepository {
       favorite: l.favorite,
       syncState: 'local' as const,
     }));
+    const songMemories: Memory[] = collections.map((c) => ({
+      id: c.id,
+      title: c.title,
+      kind: 'song' as const,
+      summary:
+        c.description ||
+        `${c.songCount} song${c.songCount === 1 ? '' : 's'} · Saved on this device · Not backed up to cloud`,
+      createdAt: c.createdAt,
+      updatedAt: c.updatedAt,
+      favorite: c.favorite,
+      syncState: 'local' as const,
+    }));
 
     const others = (await this.synthetic.listRecent(20)).filter(
       (m) =>
         m.kind !== 'voice' &&
         m.kind !== 'video' &&
         m.kind !== 'photo' &&
-        m.kind !== 'letter',
+        m.kind !== 'letter' &&
+        m.kind !== 'song',
     );
     const merged = [
       ...voiceMemories,
       ...videoMemories,
       ...photoMemories,
       ...letterMemories,
+      ...songMemories,
       ...others,
     ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return merged.slice(0, limit);
@@ -144,23 +160,39 @@ export class LocalMemoryRepository implements MemoryRepository {
         syncState: 'local',
       };
     }
+    const collection = await soundtrackRepository.getCollection(id);
+    if (collection) {
+      return {
+        id: collection.id,
+        title: collection.title,
+        kind: 'song',
+        summary: collection.description || 'Music collection',
+        createdAt: collection.createdAt,
+        updatedAt: collection.updatedAt,
+        favorite: collection.favorite,
+        syncState: 'local',
+      };
+    }
     return this.synthetic.getById(id);
   }
 
   async getBackupStatus(): Promise<BackupStatus> {
-    const [voiceCount, videoCount, photoCount, letterCount] = await Promise.all([
-      voiceRepository.count(),
-      videoRepository.count(),
-      photoRepository.count(),
-      letterRepository.count(),
-    ]);
-    const total = voiceCount + videoCount + photoCount + letterCount;
+    const [voiceCount, videoCount, photoCount, letterCount, collectionCount, songCount] =
+      await Promise.all([
+        voiceRepository.count(),
+        videoRepository.count(),
+        photoRepository.count(),
+        letterRepository.count(),
+        soundtrackRepository.countCollections(),
+        soundtrackRepository.countSongs(),
+      ]);
+    const total = voiceCount + videoCount + photoCount + letterCount + collectionCount;
     return {
       mode: 'local-only',
       connected: false,
       message:
         total > 0
-          ? `${total} ${total === 1 ? 'memory' : 'memories'} saved on this device (${voiceCount} voice · ${videoCount} video · ${photoCount} photo · ${letterCount} letter) · Not backed up to cloud`
+          ? `${total} ${total === 1 ? 'item' : 'items'} saved on this device (${voiceCount} voice · ${videoCount} video · ${photoCount} photo · ${letterCount} letter · ${collectionCount} soundtrack / ${songCount} songs) · Not backed up to cloud`
           : 'Local only — cloud backup is not connected (Phase 3).',
     };
   }

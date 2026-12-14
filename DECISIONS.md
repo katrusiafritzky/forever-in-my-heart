@@ -76,3 +76,9 @@
 **Decision:** Letters store body text in SQLite; attachments under `media/letters/`; export via text + `expo-print` PDF; dictation via system keyboard; delivery/scheduling/legacy release stay unavailable with clear UI copy.  
 **Why:** Matches ethics (private memories, no premature delivery claims) and $0 local-first policy.  
 **Date:** 2026-12-14.
+
+## D-015 — Phase 2E soundtrack stores metadata/links only for commercial music
+
+**Decision:** Soundtrack collections store titles/artists/HTTPS service links + personal dedication media; never download or redistribute copyrighted commercial audio; no Spotify API until approved.  
+**Why:** Copyright-safe, $0, private local-first music memory feature.  
+**Date:** 2026-12-14.

@@ -143,6 +143,59 @@ async function migrate(db: SQLite.SQLiteDatabase) {
       PRAGMA user_version = 4;
     `);
   }
+
+  const afterV4 = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const v4 = afterV4?.user_version ?? 0;
+
+  if (v4 < 5) {
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS soundtrack_collections (
+        id TEXT PRIMARY KEY NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT,
+        loved_one_label TEXT,
+        cover_file_name TEXT,
+        favorite INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        storage_status TEXT NOT NULL DEFAULT 'saved_on_device'
+      );
+      CREATE TABLE IF NOT EXISTS soundtrack_songs (
+        id TEXT PRIMARY KEY NOT NULL,
+        collection_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        artist TEXT,
+        album_name TEXT,
+        service_name TEXT,
+        service_link TEXT,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        favorite INTEGER NOT NULL DEFAULT 0,
+        dedication_text TEXT,
+        memory_date TEXT,
+        loved_one_label TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (collection_id) REFERENCES soundtrack_collections(id) ON DELETE CASCADE
+      );
+      CREATE TABLE IF NOT EXISTS soundtrack_attachments (
+        id TEXT PRIMARY KEY NOT NULL,
+        song_id TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        title TEXT,
+        mime_type TEXT NOT NULL,
+        file_name TEXT NOT NULL,
+        relative_path TEXT NOT NULL,
+        byte_size INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (song_id) REFERENCES soundtrack_songs(id) ON DELETE CASCADE
+      );
+      CREATE INDEX IF NOT EXISTS idx_st_coll_updated ON soundtrack_collections(updated_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_st_song_coll ON soundtrack_songs(collection_id, sort_order);
+      CREATE INDEX IF NOT EXISTS idx_st_song_fav ON soundtrack_songs(favorite);
+      CREATE INDEX IF NOT EXISTS idx_st_attach_song ON soundtrack_attachments(song_id);
+      PRAGMA user_version = 5;
+    `);
+  }
 }
 
 /** Opens the local SQLite database (singleton). */

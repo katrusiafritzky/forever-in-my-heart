@@ -1,6 +1,6 @@
 # Local storage architecture — Forever in My Heart
 
-**Status:** Phase 2A–2D (voice, video, photos, letters) implemented · expandable for later media types  
+**Status:** Phase 2A–2E (voice, video, photos, letters, soundtrack) implemented · expandable for vault  
 **Cost:** Local-only · $0 cloud
 
 ## Principles
@@ -25,6 +25,8 @@
     photo-thumbs/    # Browse thumbnails (Phase 2C; originals untouched)
     letters/         # Letter attachments (Phase 2D)
     letter-exports/  # Generated text/PDF export copies (Phase 2D)
+    soundtrack/      # Covers + personal dedication media (Phase 2E; never commercial tracks)
+    soundtrack-exports/ # Metadata export copies (Phase 2E)
   SQLite: fimh_local.db
 ```
 
@@ -121,9 +123,17 @@
 | iOS / Android | Primary path for record / play / share export |
 | Web | Import + playback best-effort; download export where supported; browser storage eviction risk |
 
+### Soundtrack tables (v5)
+
+| Table | Purpose |
+|---|---|
+| `soundtrack_collections` | Title, description, loved-one, cover, favorite, storage status |
+| `soundtrack_songs` | Title/artist/album, HTTPS service link, dedication, sort order |
+| `soundtrack_attachments` | Personal photo/voice/video dedications only |
+
 ## Future (not built)
 
-- Music tables and folders under `media/`
 - ZIP export + restore (Phase 2F / 3)
 - Cloud sync with explicit `pending` / `uploading` / `verified` states
 - Letter email / scheduled / legacy delivery (Phase 7+ after legal/security)
+- Spotify API playlist sync (provider approval required)

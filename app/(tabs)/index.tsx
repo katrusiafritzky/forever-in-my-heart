@@ -113,8 +113,8 @@ export default function HomeScreen() {
         />
         <FeatureLink
           href="/features/soundtrack"
-          title="Soundtrack of My Life"
-          subtitle="Placeholder — Phase 2"
+          title="The Soundtrack of My Life"
+          subtitle="Collections, links & dedications — local"
         />
         <FeatureLink
           href="/features/vault"

@@ -1,8 +1,14 @@
 # Known issues
 
+## Phase 2E
+
+- Full soundtrack acceptance needs founder Expo Go testing.
+- Spotify playlist sync / API is intentionally unavailable.
+- Opening music links depends on device apps/browser availability.
+- Voice dedication uses a file picker (not an inline recorder).
+
 ## Phase 2D
 
-- Full letter acceptance (draft recovery / PDF export outside app) needs founder Expo Go testing.
 - Voice attach uses a file picker (does not open Voice Journal recorder inline).
 - Web print/PDF and document pick are best-effort.
 - Delivery features are intentionally unavailable (not a bug).
@@ -27,7 +33,8 @@
 
 ## By design / deferred
 
-- Music soundtrack, vault ZIP — later Phase 2 milestones.
+- Vault ZIP / centralized vault — Phase 2F.
+- Spotify API playlist sync — future provider approval.
 - Letter email / scheduled / legacy delivery — later (security + legal).
 - Sign-in, cloud backup, quotas, payments — Phase 3+.
 - Living Legacy Trees planting — Phase 5 / partner approval.
@@ -39,10 +46,12 @@
 - Phase 2B Video Memories placeholder — replaced in 0.2.1.
 - Phase 2C Moments Together placeholder — replaced in 0.2.2.
 - Phase 2D Letters placeholder — replaced in 0.2.3.
+- Phase 2E Soundtrack placeholder — replaced in 0.2.4.
 
 ## Do not interpret as bugs
 
-- “Not backed up to cloud” on saved voice/video/photo/letter memories (accurate until Phase 3).
+- “Not backed up to cloud” on saved memories (accurate until Phase 3).
 - “Delivery not available yet” on Letters (accurate until Phase 7+).
+- No commercial music files inside the app (by design / copyright).
 - Membership prices visible without checkout.
 - Later Phase 2 screens remain placeholders until approved.

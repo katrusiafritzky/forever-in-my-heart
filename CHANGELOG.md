@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 — Phase 2E The Soundtrack of My Life (2026-12-14)
+
+- Private music collections with suggested starters, covers, song metadata, reorder, and dedications.
+- HTTPS links for Spotify / Apple Music / YouTube Music / YouTube / Amazon Music / Other with validation and safe open.
+- Personal dedication attachments only — no commercial music download/storage; no Spotify API sync.
+- Export collection metadata + original personal attachments. Docs: `PHASE_2E_REPORT.md`.
+
 ## 0.2.3 — Phase 2D Letters From My Heart (2026-12-14)
 
 - Write/dictate letters with recipient categories, occasions, drafts, preview, and favorites.

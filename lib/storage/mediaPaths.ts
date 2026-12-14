@@ -34,6 +34,14 @@ export function getLetterExportDirectory(): Directory {
   return new Directory(Paths.document, 'media', 'letter-exports');
 }
 
+export function getSoundtrackDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'soundtrack');
+}
+
+export function getSoundtrackExportDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'soundtrack-exports');
+}
+
 function ensureDir(dir: Directory): void {
   if (!dir.exists) {
     dir.create({ intermediates: true, idempotent: true });
@@ -50,6 +58,8 @@ export function ensureMediaDirectories(): void {
     ensureDir(getPhotoThumbDirectory());
     ensureDir(getLetterDirectory());
     ensureDir(getLetterExportDirectory());
+    ensureDir(getSoundtrackDirectory());
+    ensureDir(getSoundtrackExportDirectory());
   } catch {
     // Web / restricted environments may not support all document paths.
   }
@@ -81,6 +91,14 @@ export function letterAttachmentFile(fileName: string): File {
 
 export function letterExportFile(fileName: string): File {
   return new File(getLetterExportDirectory(), fileName);
+}
+
+export function soundtrackFile(fileName: string): File {
+  return new File(getSoundtrackDirectory(), fileName);
+}
+
+export function soundtrackExportFile(fileName: string): File {
+  return new File(getSoundtrackExportDirectory(), fileName);
 }
 
 export function availableDiskBytes(): number | null {

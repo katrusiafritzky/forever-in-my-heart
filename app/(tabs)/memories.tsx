@@ -70,7 +70,11 @@ export default function MemoriesScreen() {
           title="Letters From My Heart"
           subtitle="Write · draft · attach · export (local)"
         />
-        <FeatureLink href="/features/soundtrack" title="Soundtrack of My Life" subtitle="Phase 2" />
+        <FeatureLink
+          href="/features/soundtrack"
+          title="The Soundtrack of My Life"
+          subtitle="Collections · links · dedications · export (local)"
+        />
         <FeatureLink
           href="/features/moments-together"
           title="Moments Together"

@@ -1,5 +1,18 @@
 # Testing — Forever in My Heart
 
+## Phase 2E (2026-12-14)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | **PASS** |
+| `npm run lint` | **PASS** |
+| `npx expo-doctor` | **PASS** (20/20) |
+| `npx expo export --platform web` | **PASS** |
+
+### Founder device checklist (required for 2E acceptance)
+
+See `PHASE_2E_REPORT.md` — collection → song link → dedication → force-close → reopen → export metadata.
+
 ## Phase 2D (2026-12-14)
 
 | Command | Result |

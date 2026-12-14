@@ -1,23 +1,28 @@
-# Known issues — Phase 1
+# Known issues
 
-## By design / deferred
+## Phase 2 voice — limitations
 
-- Voice / video / photo capture not implemented (Phase 2).
-- No SQLite or durable media files yet — synthetic in-memory fixtures only.
-- Sign-in, account deletion, cloud backup, quotas, and payments are stubs or placeholders.
-- Living Legacy Trees show no live planting status; partner adapter disabled.
-- Founder personal story not included pending consent.
-- Design reference images from START_HERE `design/` kit were not provided; wireframes HTML used instead.
-- Default Expo placeholder app icons / splash still in use (branded assets later).
+- **Web recording** depends on browser `MediaRecorder` support; export uses download fallback instead of native share on some browsers. Founder acceptance should use **iOS or Android device**.
+- **Expo Go** is sufficient for this milestone ($0); background recording is disabled by design.
+- **Force-close / persistence** not verified in the cloud agent environment — founder must run acceptance on a physical device.
+- Edge cases (phone call interruption, very low storage, failed disk write) show errors where possible but are not exhaustively automated.
+- Recordings missing on disk are hidden from lists (metadata/file mismatch).
+- No delete-recording UI yet (future enhancement).
+
+## Still deferred (by design)
+
+- Video, letters, photos, vault ZIP, cloud backup, auth, payments, trees/partners.
+- Sign-in and account deletion stubs.
+- Founder personal story placeholder.
+- Default Expo placeholder icons/splash.
 
 ## Platform / tooling
 
-- iOS Simulator not available on this Linux agent environment.
-- EAS cloud builds intentionally unused ($0 policy).
-- `expo-symbols` icons may fall back differently across iOS / Android / web.
+- iOS Simulator unavailable on Linux cloud agents.
+- EAS cloud builds unused ($0 policy).
+- `expo-symbols` tab icons may differ per platform.
 
-## Do not interpret as bugs
+## Not bugs
 
-- Disabled “Sign in later” control on Welcome.
-- “Quick record” routing to a placeholder screen.
-- Backup status always “local only / not connected.”
+- Backup status remains local-only (Phase 3 cloud).
+- Non-voice features still labeled placeholders.

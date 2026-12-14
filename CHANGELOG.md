@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — Phase 2 voice journal (in PR)
+
+- **My Voice Journal** — record, pause, resume, stop; save original audio under app document `voice-recordings/` (not cache).
+- SQLite (`fimh-local.db`) for voice metadata; edit title/description without re-encoding audio.
+- List, playback (`expo-audio`), export/share original file (`expo-sharing`; web download fallback).
+- Home **Quick record** and feature links wire to real voice flow.
+- `PersistentMemoryRepository` replaces synthetic data for recent voice memories on Home.
+- Dependencies: `expo-audio`, `expo-sqlite`, `expo-file-system`, `expo-sharing`, `expo-crypto` (SDK 58 via `npx expo install`).
+- Manual acceptance steps in `TESTING.md`.
+
 ## 0.1.0 — Phase 1 Foundation (complete — 2026-12-14)
 
 Merged to `main` via [PR #1](https://github.com/katrusiafritzky/forever-in-my-heart/pull/1). Next: Phase 2 voice record → save → reopen → play → export.

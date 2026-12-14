@@ -55,7 +55,7 @@ export default function MemoriesScreen() {
         <AppText variant="subtitle" weight="semibold">
           All features
         </AppText>
-        <FeatureLink href="/features/voice" title="Voice journal" subtitle="Phase 2 placeholder" />
+        <FeatureLink href="/features/voice" title="My Voice Journal" subtitle="Record · save · play · export (local)" />
         <FeatureLink href="/features/video" title="Video memories" subtitle="Phase 2 placeholder" />
         <FeatureLink href="/features/letters" title="Letters From My Heart" subtitle="Phase 2" />
         <FeatureLink href="/features/soundtrack" title="Soundtrack of My Life" subtitle="Phase 2" />

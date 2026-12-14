@@ -1,35 +1,59 @@
-# Testing — Phase 1
+# Testing — Forever in My Heart
 
-Phase 1 Foundation accepted and merged to `main` on **2026-12-14**. Retest these commands on `main` after doc updates; Phase 2 will add media acceptance tests.
+## Automated (agent / CI)
 
-## Commands run in this environment
+| Command | Result (Phase 2 branch) |
+|---|---|
+| `npm run typecheck` | **Passed** |
+| `npm run lint` | **Passed** |
+| `npx expo export --platform web` | Run before merge; voice routes included |
 
-| Command | Expected | Result |
-|---|---|---|
-| `npm run typecheck` | Exit 0 | **Passed** (2026-12-14, Expo SDK 58 / tsc) |
-| `npm run lint` | Exit 0 | **Passed** (`expo lint`) |
-| `npx expo export --platform web` | Exit 0 | **Passed** — 29 static routes exported |
+## Phase 2 — Voice journal manual acceptance (founder device)
 
-## Manual smoke (local)
+Use **Expo Go** or a development build on a physical phone. Web can smoke UI but is **not** the acceptance platform for microphone persistence.
 
-1. `npm run start` → open **web** (`w`).
-2. Welcome shows brand, taglines, Enter local demo, Accessibility, Our Story, disabled Sign in later.
-3. Home lists synthetic memories; Quick record opens voice **placeholder**.
-4. Each tab opens; Memories feature directory links resolve to labeled placeholders.
-5. Settings: change text size / contrast / reduced motion; reload — preferences persist on device/browser storage.
-6. Confirm no network calls to billing or cloud APIs (Phase 1 has none wired).
+### Setup
+
+```bash
+npm install
+npm run start
+```
+
+Scan QR for Expo Go (iOS/Android) or press `i` / `a` on a machine with simulators.
+
+### Critical path
+
+1. **Home → Quick record** — opens My Voice Journal and starts recording (or tap Record).
+2. Speak briefly → **Pause** → **Resume** → **Stop**.
+3. Enter title/description → **Save to device**.
+4. **Force-close** the app completely (swipe away).
+5. Reopen → **Memories** or **My Voice Journal** → open the saved recording.
+6. **Play** — audio plays.
+7. **Export original audio** — share/save; open the file in another app (Voice Memos, Files, etc.) and confirm it plays **outside** Forever in My Heart.
+
+### Metadata
+
+8. Edit title/description on the recording screen → **Save details** → reopen screen — text updated; audio unchanged.
+
+### Permissions / errors
+
+9. Deny microphone once — app shows a clear message (no fake success).
+10. **Airplane mode** — record, save, reopen, play, export while offline (no cloud required).
+
+### Regression
+
+11. Welcome, tabs, Settings accessibility, Our Story, and non-voice placeholders still work.
+12. No sign-in, billing, or cloud upload prompts.
 
 ## Platforms
 
-| Platform | Phase 1 status |
-|---|---|
-| Web (Expo) | Primary smoke target in CI/agent Linux |
-| Android (Expo Go) | Not exercised in this agent VM unless device available |
-| iOS (Expo Go / Simulator) | Requires macOS — **untested** here |
+| Platform | Agent automated | Founder acceptance |
+|---|---|---|
+| iOS (Expo Go / device) | Not run on Linux agent | **Recommended** |
+| Android (Expo Go / device) | Not run on Linux agent | **Recommended** |
+| Web | UI/export fallback only | Optional smoke; mic/browser limits vary |
 
-## Not tested (out of Phase 1)
+## Not in this milestone
 
-- Microphone / camera permissions
-- Media save, reopen, playback, export
-- Airplane-mode media durability
-- Auth, cloud upload, payments
+- Video, letters, vault export ZIP, cloud backup
+- Automated mic integration tests (use manual steps above)

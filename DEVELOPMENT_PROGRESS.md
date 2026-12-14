@@ -1,45 +1,35 @@
 # Development progress — Forever in My Heart
 
-## Current phase: 2 — Core memories (next)
+## Current phase: 2 — Core memories (voice milestone in PR)
 
-Phase 1 Foundation is **complete** (merged to `main` 2026-12-14).
+Phase 1 Foundation **complete** (merged 2026-12-14). Phase 2 **My Voice Journal** implemented on branch `cursor/phase-2-voice-journal-f2ba` (pending founder review).
+
+## Phase 2 — Voice journal (in review)
+
+| Milestone | Status |
+|---|---|
+| Record / pause / resume / stop (large accessible controls) | **Implemented** |
+| Save original audio to document directory (not cache) | **Implemented** |
+| SQLite metadata (title, description, dates); edit without re-encode | **Implemented** |
+| List / browse / playback | **Implemented** |
+| Export / share original file | **Implemented** (device share sheet; web download fallback) |
+| Home quick-record + Voice Journal route wired | **Implemented** |
+| `MemoryRepository` + `VoiceRecordingRepository` persistence | **Implemented** |
+| Acceptance: force-close → reopen → play → export on real device | **Founder device test** |
+| Airplane mode / interruption / low storage edge cases | **Documented — manual** |
+| Video / letters / cloud / payments | **Out of scope** |
 
 ## Phase 1 — Foundation (complete — 2026-12-14)
 
 Merged via [PR #1](https://github.com/katrusiafritzky/forever-in-my-heart/pull/1) (`33512f5`).
 
-| Milestone | Status |
-|---|---|
-| Expo SDK 58 + Router + TypeScript scaffold | **Complete** |
-| Brand tokens & typography | **Complete** |
-| Welcome + local demo entry | **Complete** |
-| Home + synthetic memories + backup placeholder | **Complete** |
-| Tab shell + feature directory | **Complete** |
-| Our Story | **Complete** |
-| Local accessibility settings | **Complete** |
-| Phase 2+ placeholders | **Complete** |
-| Docs / Git hygiene / Cursor rules | **Complete** |
-| Founder review / merge to `main` | **Complete** |
+Shell, tokens, nav, Welcome/Home/Our Story/Settings, placeholders for other features, docs.
 
-### What shipped
+## Next after voice acceptance
 
-- Local-first Expo app at repo root with brand palette and exact copy (no ®).
-- Welcome, Home, Our Story, Settings (text size / high contrast / reduced motion).
-- Tabs: Home · Memories · Create · Loved Ones · Account.
-- Synthetic `MemoryRepository`; clearly labeled placeholders for later screens.
-- README, CHANGELOG, DECISIONS, TESTING, KNOWN_ISSUES, `.env.example`, Cursor non-negotiables.
-
-### Explicitly not in Phase 1
-
-Voice/video capture, durable media, auth/cloud, payments.
-
-## Next — Phase 2 (voice milestone)
-
-1. Plan and implement **voice record → save → force-close/reopen → play → export original** (open outside the app).
-2. Persist media in the app document directory + metadata behind `MemoryRepository` (replace synthetic-only storage for voice).
-3. Acceptance extras: airplane mode, permission denial, interruption, low storage, failed write.
-4. Do not expand to other media features until this milestone is accepted.
+- Remaining Phase 2 media (video, photos, letters, etc.) only after founder accepts voice milestone.
+- Phase 3 cloud backup when approved.
 
 ## Cost
 
-Phase 1 incurred **$0** additional spend (no EAS cloud builds, paid APIs, or store accounts). Keep the same policy for Phase 2 unless the founder approves otherwise.
+**$0** — Expo Go / local dev only; no EAS cloud builds or paid APIs in this work.

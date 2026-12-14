@@ -1,0 +1,37 @@
+# Decision log
+
+## D-001 — Phase 1 before voice milestone
+
+**Decision:** Ship accessible navigation shell first; voice record/save/play/export is Phase 2.  
+**Why:** Aligns with blueprint phases and CURSOR_FIRST_PROMPT; START_HERE’s acceptance test remains the first *product* milestone after foundation.  
+**Date:** 2026-12-14 (founder approved).
+
+## D-002 — Welcome / Settings depth
+
+**Decision:** Welcome and Settings ship local demo + accessibility only; sign-in and account deletion stay stubs.  
+**Date:** 2026-12-14 (founder approved).
+
+## D-003 — App location
+
+**Decision:** App lives at repository root (dedicated repo).  
+**Date:** 2026-12-14 (founder approved).
+
+## D-004 — Design kit
+
+**Decision:** Proceed without image kit; use blueprint + `design/screens.html` + palette. Written requirements override any future image errors.  
+**Date:** 2026-12-14 (founder approved).
+
+## D-005 — Expo SDK
+
+**Decision:** Pin Expo SDK **58** (verified via `npx expo@latest --version` → 58.1.x at scaffold time). Use `npx expo install` for compatible modules.  
+**Date:** 2026-12-14.
+
+## D-006 — $0 spend
+
+**Decision:** No EAS cloud builds, paid APIs, or store accounts for Phase 1. Local Expo Go / web only.  
+**Date:** 2026-12-14 (founder approved).
+
+## D-007 — Synthetic repository interface
+
+**Decision:** Screens depend on `MemoryRepository`; Phase 1 uses in-memory synthetic fixtures so Phase 2 can swap SQLite + document storage without rewriting UI.  
+**Date:** 2026-12-14.

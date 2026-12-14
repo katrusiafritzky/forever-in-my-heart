@@ -60,6 +60,16 @@ export default function HomeScreen() {
         Opens My Video Memories — record or import, save, play, and export on this device (not
         cloud-backed-up).
       </AppText>
+      <PrimaryButton
+        label="Photo moment"
+        variant="secondary"
+        onPress={() => router.push('/features/moments-together')}
+        accessibilityHint="Opens Moments Together to take or import photographs"
+      />
+      <AppText variant="caption" tone="muted">
+        Opens Moments Together — take or import photos, albums, and export on this device (not
+        cloud-backed-up).
+      </AppText>
 
       <View style={styles.section}>
         <AppText variant="subtitle" weight="semibold">

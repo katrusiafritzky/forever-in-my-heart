@@ -67,7 +67,11 @@ export default function MemoriesScreen() {
         />
         <FeatureLink href="/features/letters" title="Letters From My Heart" subtitle="Phase 2" />
         <FeatureLink href="/features/soundtrack" title="Soundtrack of My Life" subtitle="Phase 2" />
-        <FeatureLink href="/features/moments-together" title="Moments Together" subtitle="Phase 2" />
+        <FeatureLink
+          href="/features/moments-together"
+          title="Moments Together"
+          subtitle="Take · import · albums · export (local)"
+        />
         <FeatureLink href="/features/vault" title="Private Memory Vault" subtitle="Phase 2/3" />
         <FeatureLink href="/features/storage" title="Storage & downloads" subtitle="Phase 2/3" />
         <FeatureLink href="/features/life-story" title="My Life Story" subtitle="Phase 4" />

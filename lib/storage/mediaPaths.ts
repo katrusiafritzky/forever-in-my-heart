@@ -18,6 +18,14 @@ export function getVideoThumbDirectory(): Directory {
   return new Directory(Paths.document, 'media', 'video-thumbs');
 }
 
+export function getPhotoDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'photos');
+}
+
+export function getPhotoThumbDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'photo-thumbs');
+}
+
 function ensureDir(dir: Directory): void {
   if (!dir.exists) {
     dir.create({ intermediates: true, idempotent: true });
@@ -30,6 +38,8 @@ export function ensureMediaDirectories(): void {
     ensureDir(getDraftDirectory());
     ensureDir(getVideoDirectory());
     ensureDir(getVideoThumbDirectory());
+    ensureDir(getPhotoDirectory());
+    ensureDir(getPhotoThumbDirectory());
   } catch {
     // Web / restricted environments may not support all document paths.
   }
@@ -45,6 +55,14 @@ export function videoFile(fileName: string): File {
 
 export function videoThumbFile(fileName: string): File {
   return new File(getVideoThumbDirectory(), fileName);
+}
+
+export function photoFile(fileName: string): File {
+  return new File(getPhotoDirectory(), fileName);
+}
+
+export function photoThumbFile(fileName: string): File {
+  return new File(getPhotoThumbDirectory(), fileName);
 }
 
 export function availableDiskBytes(): number | null {

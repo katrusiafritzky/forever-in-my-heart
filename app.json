@@ -2,7 +2,7 @@
   "expo": {
     "name": "Forever in My Heart",
     "slug": "forever-in-my-heart",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "foreverinmyheart",
@@ -48,7 +48,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Forever in My Heart needs the camera so you can record video memories. Videos stay on this device unless you export them.",
+          "cameraPermission": "Forever in My Heart needs the camera so you can capture photo and video memories. Media stays on this device unless you export it.",
           "microphonePermission": "Forever in My Heart needs the microphone so video memories can include sound. Audio stays on this device unless you export it.",
           "recordAudioAndroid": true
         }
@@ -56,7 +56,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Forever in My Heart needs photo library access so you can import video memories. Imports stay on this device unless you export them."
+          "cameraPermission": "Forever in My Heart needs the camera so you can take photographs for Moments Together. Photos stay on this device unless you export them.",
+          "photosPermission": "Forever in My Heart needs photo library access so you can import photos and videos. Imports stay on this device unless you export them."
         }
       ],
       "expo-sqlite",
@@ -68,7 +69,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "phase": "2b-video-memories",
+      "phase": "2c-moments-together",
       "costPolicy": "local-only-zero-spend"
     }
   }

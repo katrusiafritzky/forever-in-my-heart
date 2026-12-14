@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — Phase 2C Moments Together (2026-12-14)
+
+- Take or import photographs (multi-select), create albums, captions, stories, dates, loved-one labels, and accessible descriptions.
+- Durable originals in document `media/photos/` + SQLite v3 (`photo_albums` / `photo_memories`); browse thumbnails via `expo-image-manipulator`.
+- Favorites, search, album filter, full-size view, original export; no social posting.
+- Docs: `PHASE_2C_REPORT.md`, updated local storage architecture.
+
 ## 0.2.1 — Phase 2B My Video Memories (2026-12-14)
 
 - Camera record (quality options, front/back) and library import for video memories.

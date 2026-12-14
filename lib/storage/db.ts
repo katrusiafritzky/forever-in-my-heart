@@ -62,6 +62,49 @@ async function migrate(db: SQLite.SQLiteDatabase) {
       PRAGMA user_version = 2;
     `);
   }
+
+  const afterV2 = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const v2 = afterV2?.user_version ?? 0;
+
+  if (v2 < 3) {
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS photo_albums (
+        id TEXT PRIMARY KEY NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS photo_memories (
+        id TEXT PRIMARY KEY NOT NULL,
+        album_id TEXT,
+        title TEXT NOT NULL,
+        caption TEXT,
+        story TEXT,
+        accessibility_description TEXT,
+        loved_one_label TEXT,
+        memory_date TEXT,
+        mime_type TEXT NOT NULL,
+        file_name TEXT NOT NULL,
+        relative_path TEXT NOT NULL,
+        thumb_file_name TEXT,
+        byte_size INTEGER NOT NULL DEFAULT 0,
+        width INTEGER,
+        height INTEGER,
+        favorite INTEGER NOT NULL DEFAULT 0,
+        source TEXT NOT NULL DEFAULT 'imported',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        storage_status TEXT NOT NULL DEFAULT 'saved_on_device',
+        FOREIGN KEY (album_id) REFERENCES photo_albums(id) ON DELETE SET NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_photo_created ON photo_memories(created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_photo_favorite ON photo_memories(favorite);
+      CREATE INDEX IF NOT EXISTS idx_photo_album ON photo_memories(album_id);
+      CREATE INDEX IF NOT EXISTS idx_album_created ON photo_albums(created_at DESC);
+      PRAGMA user_version = 3;
+    `);
+  }
 }
 
 /** Opens the local SQLite database (singleton). */

@@ -1,6 +1,6 @@
 # Local storage architecture — Forever in My Heart
 
-**Status:** Phase 2A (voice) + 2B (video) implemented · expandable for later media types  
+**Status:** Phase 2A (voice) + 2B (video) + 2C (photos) implemented · expandable for later media types  
 **Cost:** Local-only · $0 cloud
 
 ## Principles
@@ -21,6 +21,8 @@
     voice-drafts/    # Reserved for crash-recovery drafts
     video/           # Saved video originals (Phase 2B)
     video-thumbs/    # Generated thumbnails (Phase 2B, native)
+    photos/          # Saved photo originals (Phase 2C)
+    photo-thumbs/    # Browse thumbnails (Phase 2C; originals untouched)
   SQLite: fimh_local.db
 ```
 
@@ -70,6 +72,21 @@
 4. Best-effort thumbnail into `media/video-thumbs/{id}.jpg` (native only).
 5. Insert SQLite row in a transaction; roll back file/thumb on metadata failure.
 
+## Photo save flow (2C)
+
+1. Capture or import via `expo-image-picker` (multi-select supported).
+2. On Save: copy/move each original into `media/photos/{id}{ext}`.
+3. Verify `exists` and `size > 0`.
+4. Create browse thumbnail via `expo-image-manipulator` into `media/photo-thumbs/{id}.jpg`.
+5. Insert SQLite row(s); optional `album_id` link; roll back files on metadata failure.
+
+### `photo_albums` / `photo_memories` (v3)
+
+| Table | Purpose |
+|---|---|
+| `photo_albums` | Title, description, timestamps |
+| `photo_memories` | Original path, thumb, caption, story, a11y description, date, loved-one, album link, favorite, storage status |
+
 ## Security & limitations (honest)
 
 | Protection | Reality |
@@ -90,6 +107,6 @@
 
 ## Future (not built)
 
-- Photo / letter / music tables and folders under `media/`
+- Letter / music tables and folders under `media/`
 - ZIP export + restore (Phase 2F / 3)
 - Cloud sync with explicit `pending` / `uploading` / `verified` states

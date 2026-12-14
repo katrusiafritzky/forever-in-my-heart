@@ -1,5 +1,18 @@
 # Testing — Forever in My Heart
 
+## Phase 2C (2026-12-14)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | **PASS** |
+| `npm run lint` | **PASS** |
+| `npx expo-doctor` | **PASS** (20/20) |
+| `npx expo export --platform web` | **PASS** |
+
+### Founder device checklist (required for 2C acceptance)
+
+See `PHASE_2C_REPORT.md` — take/import → save → album → force-close → reopen → export original outside the app.
+
 ## Phase 2B (2026-12-14)
 
 | Command | Result |

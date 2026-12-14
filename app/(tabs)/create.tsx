@@ -12,12 +12,13 @@ export default function CreateScreen() {
   return (
     <Screen>
       <BrandMark />
-      <PhaseBadge label="Create hub — stubs only" />
+      <PhaseBadge label="Create hub" />
       <AppText variant="title" weight="semibold">
         Create
       </AppText>
       <AppText variant="body">
-        Choose what you would like to create. Voice and video can be saved on this device now.
+        Choose what you would like to create. Voice, video, and photos can be saved on this device
+        now.
       </AppText>
       <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
         <FeatureLink
@@ -32,8 +33,13 @@ export default function CreateScreen() {
           subtitle="My Video Memories — record or import on this device"
           accessibilityHint="Opens My Video Memories"
         />
+        <FeatureLink
+          href="/features/moments-together"
+          title="Photo moment"
+          subtitle="Moments Together — take or import on this device"
+          accessibilityHint="Opens Moments Together"
+        />
         <FeatureLink href="/features/letters" title="Letter" subtitle="Phase 2 placeholder" />
-        <FeatureLink href="/features/moments-together" title="Photo moment" subtitle="Phase 2" />
         <FeatureLink href="/features/soundtrack" title="Song dedication" subtitle="Phase 2" />
         <FeatureLink href="/features/kitchen" title="Recipe" subtitle="Phase 4 placeholder" />
         <FeatureLink href="/features/life-story" title="Life story response" subtitle="Phase 4" />

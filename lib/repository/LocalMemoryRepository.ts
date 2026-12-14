@@ -1,3 +1,4 @@
+import { photoRepository } from '@/lib/photo/PhotoRepository';
 import { videoRepository } from '@/lib/video/VideoRepository';
 import { voiceRepository } from '@/lib/voice/VoiceRepository';
 
@@ -5,16 +6,17 @@ import { SyntheticMemoryRepository } from './SyntheticMemoryRepository';
 import type { BackupStatus, Memory, MemoryRepository } from './types';
 
 /**
- * Phase 2A–2B: merges durable voice + video with synthetic fixtures for other kinds.
+ * Phase 2A–2C: merges durable voice + video + photos with synthetic fixtures for other kinds.
  * Cloud remains disconnected.
  */
 export class LocalMemoryRepository implements MemoryRepository {
   private synthetic = new SyntheticMemoryRepository();
 
   async listRecent(limit = 10): Promise<Memory[]> {
-    const [voices, videos] = await Promise.all([
+    const [voices, videos, photos] = await Promise.all([
       voiceRepository.list(),
       videoRepository.list(),
+      photoRepository.listPhotos(),
     ]);
     const voiceMemories: Memory[] = voices.map((v) => ({
       id: v.id,
@@ -42,11 +44,25 @@ export class LocalMemoryRepository implements MemoryRepository {
       favorite: v.favorite,
       syncState: 'local' as const,
     }));
+    const photoMemories: Memory[] = photos.map((p) => ({
+      id: p.id,
+      title: p.title,
+      kind: 'photo' as const,
+      summary: p.fileMissing
+        ? 'File missing on device'
+        : p.caption ||
+          p.story ||
+          'Photograph · Saved on this device · Not backed up to cloud',
+      createdAt: p.createdAt,
+      updatedAt: p.updatedAt,
+      favorite: p.favorite,
+      syncState: 'local' as const,
+    }));
 
     const others = (await this.synthetic.listRecent(20)).filter(
-      (m) => m.kind !== 'voice' && m.kind !== 'video',
+      (m) => m.kind !== 'voice' && m.kind !== 'video' && m.kind !== 'photo',
     );
-    const merged = [...voiceMemories, ...videoMemories, ...others].sort((a, b) =>
+    const merged = [...voiceMemories, ...videoMemories, ...photoMemories, ...others].sort((a, b) =>
       b.createdAt.localeCompare(a.createdAt),
     );
     return merged.slice(0, limit);
@@ -79,21 +95,35 @@ export class LocalMemoryRepository implements MemoryRepository {
         syncState: 'local',
       };
     }
+    const photo = await photoRepository.getById(id);
+    if (photo) {
+      return {
+        id: photo.id,
+        title: photo.title,
+        kind: 'photo',
+        summary: photo.caption || photo.story || 'Photograph',
+        createdAt: photo.createdAt,
+        updatedAt: photo.updatedAt,
+        favorite: photo.favorite,
+        syncState: 'local',
+      };
+    }
     return this.synthetic.getById(id);
   }
 
   async getBackupStatus(): Promise<BackupStatus> {
-    const [voiceCount, videoCount] = await Promise.all([
+    const [voiceCount, videoCount, photoCount] = await Promise.all([
       voiceRepository.count(),
       videoRepository.count(),
+      photoRepository.count(),
     ]);
-    const total = voiceCount + videoCount;
+    const total = voiceCount + videoCount + photoCount;
     return {
       mode: 'local-only',
       connected: false,
       message:
         total > 0
-          ? `${total} ${total === 1 ? 'memory' : 'memories'} saved on this device (${voiceCount} voice · ${videoCount} video) · Not backed up to cloud`
+          ? `${total} ${total === 1 ? 'memory' : 'memories'} saved on this device (${voiceCount} voice · ${videoCount} video · ${photoCount} photo) · Not backed up to cloud`
           : 'Local only — cloud backup is not connected (Phase 3).',
     };
   }

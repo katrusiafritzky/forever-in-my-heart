@@ -1,8 +1,8 @@
 # Development progress — Forever in My Heart
 
-## Current phase: 2B — My Video Memories (awaiting founder device sign-off)
+## Current phase: 2C — Moments Together (awaiting founder device sign-off)
 
-Phase 1 Foundation complete (2026-12-14). Phase 2A voice journal accepted on device. Phase 2B video memories implemented locally (0.2.1). **Stop — wait for founder approval before Phase 2C.**
+Phase 1 Foundation complete. Phase 2A–2B voice/video live. Phase 2C photographs implemented locally (0.2.2). **Stop — wait for founder approval before Phase 2D.**
 
 ## Phase 1 — Foundation (complete — 2026-12-14)
 
@@ -10,28 +10,33 @@ Merged via [PR #1](https://github.com/katrusiafritzky/forever-in-my-heart/pull/1
 
 ## Phase 1.1 — Audit corrections (complete — 2026-12-14)
 
-Git checkpoint `375e4f4`: web hydration (`+html.tsx` bodyNodes), membership prices read-only, naming, docs.
+Git checkpoint `375e4f4`.
 
 ## Phase 2A — My Voice Journal (complete — 2026-12-14)
 
-Founder confirmed working on device. See `PHASE_2A_REPORT.md`.
+Founder confirmed working on device.
 
-## Phase 2B — My Video Memories (implemented — 2026-12-14)
+## Phase 2B — My Video Memories (complete — 2026-12-14)
+
+Implemented and approved to proceed (founder directed next phase). See `PHASE_2B_REPORT.md`.
+
+## Phase 2C — Moments Together (implemented — 2026-12-14)
 
 | Milestone | Status |
 |---|---|
-| Camera record + library import | **Implemented** |
-| Durable document storage + SQLite `video_memories` | **Implemented** |
-| Thumbnails, library, favorites, playback, export | **Implemented** |
+| Take / import photos (multi-select) | **Implemented** |
+| Albums, captions, stories, a11y descriptions | **Implemented** |
+| Durable document storage + SQLite v3 | **Implemented** |
+| Thumbnails, favorites, search, export | **Implemented** |
 | Automated typecheck / lint / expo-doctor / web export | **PASS** |
-| Founder device acceptance (force-close / export outside app) | **Pending** |
+| Founder device acceptance | **Pending** |
 
-See `PHASE_2B_REPORT.md` and `LOCAL_STORAGE_ARCHITECTURE.md`.
+See `PHASE_2C_REPORT.md` and `LOCAL_STORAGE_ARCHITECTURE.md`.
 
 ## Next (only after approval)
 
-Phase 2C — next approved milestone from `PHASE_2_PLAN.md`.
+Phase 2D — Letters From My Heart.
 
 ## Cost
 
-**$0** additional spend through Phase 2B dependencies (Expo Go / local tools only).
+**$0** additional spend through Phase 2C dependencies (Expo Go / local tools only).

@@ -16,15 +16,15 @@
 | Founder device smoke (iOS/Android) | **NOT TESTED** — not a code blocker; required for final 2A acceptance sign-off |
 
 **Verdict (original):** Proceed with **Phase 2A** first. Stop for approval before each later milestone.  
-**Status (2026-12-14):** 2A accepted on device · 2B implemented — **stop for founder approval before 2C**.
+**Status (2026-12-14):** 2A–2B accepted/proceeded · 2C implemented — **stop for founder approval before 2D**.
 
 ## Milestone sequence (stop after each)
 
 | ID | Milestone | Gate |
 |---|---|---|
 | **2A** | My Voice Journal — record, save, reopen, play, export original | **Accepted** |
-| **2B** | My Video Memories | **Implemented — awaiting founder approval** |
-| **2C** | Moments Together (photos) | Founder approval |
+| **2B** | My Video Memories | **Accepted (proceeded)** |
+| **2C** | Moments Together (photos) | **Implemented — awaiting founder approval** |
 | **2D** | Letters From My Heart | Founder approval |
 | **2E** | The Soundtrack of My Life | Founder approval |
 | **2F** | My Private Memory Vault | Founder approval |
@@ -59,7 +59,7 @@
 
 ### Non-goals for 2A
 
-- Cloud sync, auth, payments, transcription claims, video/photo/letters/music, vault ZIP archives
+- Cloud sync, auth, payments, transcription claims, letters/music beyond current milestones, vault ZIP archives
 
 ## Documentation deliverables for 2A
 

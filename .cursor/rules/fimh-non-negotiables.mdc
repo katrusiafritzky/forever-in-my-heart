@@ -1,0 +1,38 @@
+---
+description: Forever in My Heart non-negotiables for agents and contributors
+globs:
+alwaysApply: true
+---
+
+# Forever in My Heart — non-negotiables
+
+## Brand (exact)
+- Name: **Forever in My Heart** (no ® unless registration is confirmed)
+- Tagline: **Your Story Matters.**
+- Promise: **Because love never says goodbye.**
+- Palette: Signature Sage `#82967E`, Deep Forest `#344B40`, Warm Ivory `#FAF7F0`, Muted Gold `#C4A574`, Warm Charcoal `#353C38`, Dusty Rose `#B98688` (optional only)
+- Readable sans body + serif headings; restrained heart/leaf motif; no rose-heavy restyle
+
+## Product ethics
+- Private memories only — no public feed, followers, targeted ads, sale of private content, or AI imitation of loved ones
+- Synthetic / demo data only until security review; never commit real personal memories
+- Do not publish the founder’s mother’s story without explicit consent
+- Essential privacy, accessibility, and export must never be gated behind paywalls
+
+## Phase discipline
+- Blueprint (`docs/BLUEPRINT.md`) is authoritative
+- Phase 1 = shell, tokens, nav, synthetic demo — **no** real capture, cloud, or billing
+- Phase 2 first milestone = voice record → save → reopen → play → export original
+- Do not enable payments, partner planting, or live legacy release without owner approval
+- Never claim unfinished features work; label placeholders clearly
+
+## Cost & secrets ($0 until approved)
+- No EAS cloud builds, paid Expo plans, paid APIs, store accounts, or cloud provisioning without approval
+- Use `npx expo install` for React Native / Expo packages
+- No secrets in Git or client bundles; `.env.example` only; ignore `.env*.local` and media
+- GitHub holds code only — never backup memories to Git
+
+## Accessibility
+- Minimum touch targets 44pt / 48dp
+- Screen-reader labels, dynamic type hooks, high contrast, reduced motion
+- No time pressure in flows

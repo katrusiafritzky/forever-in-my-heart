@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import React, { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -20,7 +20,7 @@ export default function HomeScreen() {
   const [recent, setRecent] = useState<Memory[]>([]);
   const [backup, setBackup] = useState<BackupStatus | null>(null);
 
-  useEffect(() => {
+  const refresh = useCallback(() => {
     let cancelled = false;
     (async () => {
       const [memories, status] = await Promise.all([
@@ -37,45 +37,59 @@ export default function HomeScreen() {
     };
   }, []);
 
+  useFocusEffect(refresh);
+
   return (
     <Screen>
       <BrandMark />
-      <PhaseBadge label="Phase 1 Home — synthetic data" />
+      <PhaseBadge label="Phase 2 — voice memories on device" />
 
       <PrimaryButton
         label="Quick record"
-        onPress={() => router.push('/features/voice')}
-        accessibilityHint="Opens the Phase 2 voice journal placeholder. Recording is not available yet."
+        onPress={() => router.push('/features/voice?start=1')}
+        accessibilityHint="Opens My Voice Journal and starts recording"
       />
       <AppText variant="caption" tone="muted">
-        Quick record is a stub. Real voice capture, save, play, and export ship in Phase 2.
+        Records a private voice memory saved on this device. Export the original file from the
+        recording screen after saving.
       </AppText>
 
       <View style={styles.section}>
         <AppText variant="subtitle" weight="semibold">
           Recent memories
         </AppText>
-        {recent.map((memory) => (
-          <View
-            key={memory.id}
-            style={styles.memoryRow}
-            accessibilityRole="text"
-            accessibilityLabel={`${memory.title}. ${memory.kind}. ${memory.summary}`}>
-            <AppText variant="body" weight="semibold">
-              {memory.title}
-            </AppText>
-            <AppText variant="caption" tone="muted">
-              {memory.kind} · local demo
-            </AppText>
-            <AppText variant="caption">{memory.summary}</AppText>
-          </View>
-        ))}
+        {recent.length === 0 ? (
+          <AppText variant="body" tone="muted">
+            No saved voice memories yet. Tap Quick record to add one.
+          </AppText>
+        ) : (
+          recent.map((memory) => (
+            <View
+              key={memory.id}
+              style={styles.memoryRow}
+              accessibilityRole="text"
+              accessibilityLabel={`${memory.title}. ${memory.kind}. ${memory.summary}`}>
+              <AppText variant="body" weight="semibold">
+                {memory.title}
+              </AppText>
+              <AppText variant="caption" tone="muted">
+                {memory.kind} · saved on device
+              </AppText>
+              <AppText variant="caption">{memory.summary}</AppText>
+            </View>
+          ))
+        )}
       </View>
 
       <View style={styles.section}>
         <AppText variant="subtitle" weight="semibold">
           Feature shortcuts
         </AppText>
+        <FeatureLink
+          href="/features/voice"
+          title="My Voice Journal"
+          subtitle="Record, play, and export on this device"
+        />
         <FeatureLink
           href="/features/trees"
           title="Living Legacy Trees"
@@ -84,7 +98,7 @@ export default function HomeScreen() {
         <FeatureLink
           href="/features/soundtrack"
           title="Soundtrack of My Life"
-          subtitle="Placeholder — Phase 2"
+          subtitle="Placeholder — Phase 2+"
         />
         <FeatureLink
           href="/features/vault"

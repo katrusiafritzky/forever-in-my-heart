@@ -12,19 +12,20 @@ export default function CreateScreen() {
   return (
     <Screen>
       <BrandMark />
-      <PhaseBadge label="Create hub — stubs only" />
+      <PhaseBadge label="Create hub — voice available" />
       <AppText variant="title" weight="semibold">
         Create
       </AppText>
       <AppText variant="body">
-        Choose what you would like to create. Media capture is disabled until Phase 2.
+        Choose what you would like to create. Voice memories are available on this device; other
+        media types remain placeholders.
       </AppText>
       <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
         <FeatureLink
           href="/features/voice"
           title="Voice memory"
-          subtitle="Record / save / play — Phase 2"
-          accessibilityHint="Opens voice journal placeholder"
+          subtitle="Record, save, play, and export locally"
+          accessibilityHint="Opens My Voice Journal"
         />
         <FeatureLink href="/features/video" title="Video memory" subtitle="Phase 2 placeholder" />
         <FeatureLink href="/features/letters" title="Letter" subtitle="Phase 2 placeholder" />

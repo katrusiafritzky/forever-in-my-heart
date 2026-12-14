@@ -2,7 +2,7 @@
 
 Private home for authentic memories. **Your Story Matters.** / **Because love never says goodbye.**
 
-**Phase 1 Foundation is complete** (merged 2026-12-14). This repo is an Expo + Router + TypeScript shell with brand tokens, accessible navigation, Welcome / Home / Our Story, local accessibility settings, and clearly labeled placeholders. **No cloud, billing, or real media capture yet** — Phase 2 starts with the voice record → export milestone.
+**Phase 1 Foundation is complete** on `main` (2026-12-14). **Phase 2 My Voice Journal** adds local record → save → play → export on device (see open PR). This repo is Expo + Router + TypeScript with brand tokens, accessible navigation, and placeholders for non-voice features. **No cloud or billing.**
 
 Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html). Progress: [`DEVELOPMENT_PROGRESS.md`](DEVELOPMENT_PROGRESS.md).
 

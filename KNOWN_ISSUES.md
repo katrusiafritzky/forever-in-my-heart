@@ -2,7 +2,7 @@
 
 ## Phase 2 voice — limitations
 
-- **Web recording** depends on browser `MediaRecorder` support; export uses download fallback instead of native share on some browsers. Founder acceptance should use **iOS or Android device**.
+- **Web recording** depends on browser `MediaRecorder` support; export uses download fallback instead of native share on some browsers. Web stores voice **metadata in AsyncStorage** (SQLite is native only). Founder acceptance should use **iOS or Android device**.
 - **Expo Go** is sufficient for this milestone ($0); background recording is disabled by design.
 - **Force-close / persistence** not verified in the cloud agent environment — founder must run acceptance on a physical device.
 - Edge cases (phone call interruption, very low storage, failed disk write) show errors where possible but are not exhaustively automated.

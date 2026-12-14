@@ -6,7 +6,7 @@
 |---|---|
 | `npm run typecheck` | **Passed** |
 | `npm run lint` | **Passed** |
-| `npx expo export --platform web` | Run before merge; voice routes included |
+| `npx expo export --platform web` | **Passed** (voice routes use client-only audio UI) |
 
 ## Phase 2 — Voice journal manual acceptance (founder device)
 

@@ -52,3 +52,9 @@
 **Decision:** Membership placeholder lists Forever / Forever Plus prices and tree entitlement notes without enabling checkout.  
 **Why:** Audit required approved prices reflected on existing pricing screens while keeping payments disabled.  
 **Date:** 2026-12-14.
+
+## D-011 — Phase 2A uses expo-audio + SQLite + document directory
+
+**Decision:** Implement voice with `expo-audio` (SDK 58), metadata in `expo-sqlite`, originals under document `media/voice/`, export via `expo-sharing`.  
+**Why:** Matches blueprint local-first durable storage; avoids cache eviction; keeps cloud/billing off.  
+**Date:** 2026-12-14.

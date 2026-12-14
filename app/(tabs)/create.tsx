@@ -23,8 +23,8 @@ export default function CreateScreen() {
         <FeatureLink
           href="/features/voice"
           title="Voice memory"
-          subtitle="Record / save / play — Phase 2"
-          accessibilityHint="Opens voice journal placeholder"
+          subtitle="My Voice Journal — record on this device"
+          accessibilityHint="Opens My Voice Journal"
         />
         <FeatureLink href="/features/video" title="Video memory" subtitle="Phase 2 placeholder" />
         <FeatureLink href="/features/letters" title="Letter" subtitle="Phase 2 placeholder" />

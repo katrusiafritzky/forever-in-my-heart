@@ -2,7 +2,7 @@
 
 Private home for authentic memories. **Your Story Matters.** / **Because love never says goodbye.**
 
-**Phase 1 Foundation is complete** (merged 2026-12-14; audit corrections **0.1.1**). This repo is an Expo + Router + TypeScript shell with brand tokens, accessible navigation, Welcome / Home / Our Story, local accessibility settings, and clearly labeled placeholders. **No cloud, billing, or real media capture yet** — Phase 2 starts with the voice record → export milestone only after explicit founder approval. See `PHASE_1_AUDIT.md`.
+**Phase 2A — My Voice Journal** is implemented locally (**0.2.0**): record, save on device, play, and export original audio. **No cloud or billing.** Please complete the device checklist in `PHASE_2A_REPORT.md` before approving Phase 2B. Phase 1 notes: `PHASE_1_AUDIT.md`. Plan: `PHASE_2_PLAN.md`.
 
 Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html). Progress: [`DEVELOPMENT_PROGRESS.md`](DEVELOPMENT_PROGRESS.md).
 

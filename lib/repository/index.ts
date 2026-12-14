@@ -1,8 +1,9 @@
-import { SyntheticMemoryRepository } from './SyntheticMemoryRepository';
+import { LocalMemoryRepository } from './LocalMemoryRepository';
 import type { MemoryRepository } from './types';
 
 export type { BackupStatus, Memory, MemoryKind, MemoryRepository, LocalRemoteState } from './types';
 export { SyntheticMemoryRepository } from './SyntheticMemoryRepository';
+export { LocalMemoryRepository } from './LocalMemoryRepository';
 
-/** Default Phase 1 repository — synthetic local fixtures only. */
-export const memoryRepository: MemoryRepository = new SyntheticMemoryRepository();
+/** Default repository — durable voice + synthetic fixtures for other kinds. */
+export const memoryRepository: MemoryRepository = new LocalMemoryRepository();

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — Phase 2A My Voice Journal (2026-12-14)
+
+- Real microphone recording with pause/resume/stop, timer, and level meter.
+- Durable voice files in document `media/voice/` + SQLite metadata (`expo-audio`, `expo-file-system`, `expo-sqlite`).
+- Library: search, favorites, playback (seek + speed), metadata edit, delete, original export (`expo-sharing` / web download).
+- Honest local-only storage status; Home recent list includes real voice memories.
+- Docs: `PHASE_2_PLAN.md`, `PHASE_2A_REPORT.md`, `LOCAL_STORAGE_ARCHITECTURE.md`.
+
 ## 0.1.1 — Phase 1 audit corrections (2026-12-14)
 
 - Fix web hydration: `app/+html.tsx` now renders SDK 58 `useServerDocumentContext()` `headNodes` / `bodyNodes` so client JS loads.

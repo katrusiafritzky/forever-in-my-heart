@@ -2,7 +2,7 @@
   "expo": {
     "name": "Forever in My Heart",
     "slug": "forever-in-my-heart",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "foreverinmyheart",
@@ -36,13 +36,24 @@
           "resizeMode": "contain",
           "backgroundColor": "#FAF7F0"
         }
-      ]
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Forever in My Heart needs the microphone so you can record voice memories. Recordings stay on this device unless you export them.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
-      "phase": "1-foundation",
+      "phase": "2a-voice-journal",
       "costPolicy": "local-only-zero-spend"
     }
   }

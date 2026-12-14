@@ -1,0 +1,72 @@
+# Local storage architecture — Forever in My Heart
+
+**Status:** Phase 2A (voice) implemented · expandable for later media types  
+**Cost:** Local-only · $0 cloud
+
+## Principles
+
+1. **Memories are private by default** — no automatic uploads.
+2. **Durable local storage** — app document directory, not temporary cache.
+3. **Metadata in SQLite** — file paths + titles/descriptions; original media bytes stay in files.
+4. **Honest status labels** — never claim cloud backup when only local.
+5. **Safe saves** — stage/verify file bytes before committing metadata; avoid silent discards.
+6. **Exports are originals** — metadata edits never rewrite audio/video/photo bytes.
+
+## Layout (device)
+
+```
+<documentDirectory>/
+  media/
+    voice/           # Saved voice originals (Phase 2A)
+    voice-drafts/    # Reserved for crash-recovery drafts
+  SQLite: fimh_local.db
+```
+
+## Database
+
+- Engine: `expo-sqlite`
+- Database name: `fimh_local.db`
+- Versioning: `PRAGMA user_version`
+
+### `voice_recordings` (v1)
+
+| Column | Purpose |
+|---|---|
+| `id` | Stable UUID-like key |
+| `title`, `description`, `category`, `loved_one_label` | Editable metadata |
+| `duration_ms`, `mime_type`, `file_name`, `relative_path`, `byte_size` | File facts |
+| `favorite` | Boolean |
+| `created_at`, `updated_at` | ISO timestamps |
+| `storage_status` | `saved_on_device` \| `export_completed` \| `export_failed` |
+
+## Voice save flow (2A)
+
+1. Record with `expo-audio` into **document** directory (`directory: 'document'`).
+2. On Save: move/copy into `media/voice/{id}{ext}`.
+3. Verify `exists` and `size > 0`.
+4. Insert SQLite row in a transaction.
+5. If metadata insert fails, delete the new file (no orphan without a row when possible).
+
+## Security & limitations (honest)
+
+| Protection | Reality |
+|---|---|
+| Private by default | Yes — no network upload in Phase 2 |
+| Survives app restart | Yes — document dir + SQLite |
+| Survives device restart | Yes (OS permitting) |
+| Survives uninstall / device loss | **No** — local only |
+| End-to-end encryption | **Not claimed** |
+| Cloud backup | **Phase 3** |
+
+## Platform notes
+
+| Platform | Notes |
+|---|---|
+| iOS / Android | Primary path for record / play / share export |
+| Web | Feature-detect mic; download export where supported; browser storage eviction risk |
+
+## Future (not built)
+
+- Video / photo / letter / music tables and folders under `media/`
+- ZIP export + restore (Phase 2F / 3)
+- Cloud sync with explicit `pending` / `uploading` / `verified` states

@@ -45,10 +45,10 @@ export default function HomeScreen() {
       <PrimaryButton
         label="Quick record"
         onPress={() => router.push('/features/voice')}
-        accessibilityHint="Opens the Phase 2 voice journal placeholder. Recording is not available yet."
+        accessibilityHint="Opens My Voice Journal to record a real voice memory"
       />
       <AppText variant="caption" tone="muted">
-        Quick record is a stub. Real voice capture, save, play, and export ship in Phase 2.
+        Opens My Voice Journal — record, save, play, and export on this device (not cloud-backed-up).
       </AppText>
 
       <View style={styles.section}>

@@ -50,6 +50,16 @@ export default function HomeScreen() {
       <AppText variant="caption" tone="muted">
         Opens My Voice Journal — record, save, play, and export on this device (not cloud-backed-up).
       </AppText>
+      <PrimaryButton
+        label="Video memory"
+        variant="secondary"
+        onPress={() => router.push('/features/video')}
+        accessibilityHint="Opens My Video Memories to record or import a video"
+      />
+      <AppText variant="caption" tone="muted">
+        Opens My Video Memories — record or import, save, play, and export on this device (not
+        cloud-backed-up).
+      </AppText>
 
       <View style={styles.section}>
         <AppText variant="subtitle" weight="semibold">

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — Phase 2B My Video Memories (2026-12-14)
+
+- Camera record (quality options, front/back) and library import for video memories.
+- Durable video files in document `media/video/` + SQLite `video_memories` (DB v2); native thumbnails.
+- Library: search, favorites, playback (`expo-video`), metadata edit, delete, original export.
+- Honest local-only storage status; Home/Create/Memories entry points; no social posting.
+- Docs: `PHASE_2B_REPORT.md`, updated local storage architecture.
+
 ## 0.2.0 — Phase 2A My Voice Journal (2026-12-14)
 
 - Real microphone recording with pause/resume/stop, timer, and level meter.

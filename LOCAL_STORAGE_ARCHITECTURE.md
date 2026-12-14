@@ -1,6 +1,6 @@
 # Local storage architecture — Forever in My Heart
 
-**Status:** Phase 2A (voice) implemented · expandable for later media types  
+**Status:** Phase 2A (voice) + 2B (video) implemented · expandable for later media types  
 **Cost:** Local-only · $0 cloud
 
 ## Principles
@@ -19,6 +19,8 @@
   media/
     voice/           # Saved voice originals (Phase 2A)
     voice-drafts/    # Reserved for crash-recovery drafts
+    video/           # Saved video originals (Phase 2B)
+    video-thumbs/    # Generated thumbnails (Phase 2B, native)
   SQLite: fimh_local.db
 ```
 
@@ -39,6 +41,19 @@
 | `created_at`, `updated_at` | ISO timestamps |
 | `storage_status` | `saved_on_device` \| `export_completed` \| `export_failed` |
 
+### `video_memories` (v2)
+
+| Column | Purpose |
+|---|---|
+| `id` | Stable UUID-like key |
+| `title`, `description`, `category`, `loved_one_label` | Editable metadata |
+| `duration_ms`, `mime_type`, `file_name`, `relative_path`, `thumb_file_name`, `byte_size` | File facts |
+| `favorite` | Boolean |
+| `source` | `recorded` \| `imported` |
+| `quality` | Optional capture quality label |
+| `created_at`, `updated_at` | ISO timestamps |
+| `storage_status` | `saved_on_device` \| `export_completed` \| `export_failed` |
+
 ## Voice save flow (2A)
 
 1. Record with `expo-audio` into **document** directory (`directory: 'document'`).
@@ -46,6 +61,14 @@
 3. Verify `exists` and `size > 0`.
 4. Insert SQLite row in a transaction.
 5. If metadata insert fails, delete the new file (no orphan without a row when possible).
+
+## Video save flow (2B)
+
+1. Record with `expo-camera` (cache/temp) **or** import via `expo-image-picker`.
+2. On Save: copy/move into `media/video/{id}{ext}`.
+3. Verify `exists` and `size > 0`.
+4. Best-effort thumbnail into `media/video-thumbs/{id}.jpg` (native only).
+5. Insert SQLite row in a transaction; roll back file/thumb on metadata failure.
 
 ## Security & limitations (honest)
 
@@ -63,10 +86,10 @@
 | Platform | Notes |
 |---|---|
 | iOS / Android | Primary path for record / play / share export |
-| Web | Feature-detect mic; download export where supported; browser storage eviction risk |
+| Web | Import + playback best-effort; download export where supported; browser storage eviction risk |
 
 ## Future (not built)
 
-- Video / photo / letter / music tables and folders under `media/`
+- Photo / letter / music tables and folders under `media/`
 - ZIP export + restore (Phase 2F / 3)
 - Cloud sync with explicit `pending` / `uploading` / `verified` states

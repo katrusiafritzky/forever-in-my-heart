@@ -17,7 +17,7 @@ export default function CreateScreen() {
         Create
       </AppText>
       <AppText variant="body">
-        Choose what you would like to create. Media capture is disabled until Phase 2.
+        Choose what you would like to create. Voice and video can be saved on this device now.
       </AppText>
       <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
         <FeatureLink
@@ -26,7 +26,12 @@ export default function CreateScreen() {
           subtitle="My Voice Journal — record on this device"
           accessibilityHint="Opens My Voice Journal"
         />
-        <FeatureLink href="/features/video" title="Video memory" subtitle="Phase 2 placeholder" />
+        <FeatureLink
+          href="/features/video"
+          title="Video memory"
+          subtitle="My Video Memories — record or import on this device"
+          accessibilityHint="Opens My Video Memories"
+        />
         <FeatureLink href="/features/letters" title="Letter" subtitle="Phase 2 placeholder" />
         <FeatureLink href="/features/moments-together" title="Photo moment" subtitle="Phase 2" />
         <FeatureLink href="/features/soundtrack" title="Song dedication" subtitle="Phase 2" />

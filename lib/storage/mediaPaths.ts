@@ -10,32 +10,41 @@ export function getDraftDirectory(): Directory {
   return new Directory(Paths.document, 'media', 'voice-drafts');
 }
 
-export function ensureMediaDirectories(): void {
-  if (Platform.OS === 'web') {
-    // Document directory APIs differ on web; create best-effort.
-    try {
-      const voice = getVoiceDirectory();
-      if (!voice.exists) voice.create({ intermediates: true, idempotent: true });
-      const drafts = getDraftDirectory();
-      if (!drafts.exists) drafts.create({ intermediates: true, idempotent: true });
-    } catch {
-      // Web may not support document paths the same way; callers handle failures.
-    }
-    return;
-  }
+export function getVideoDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'video');
+}
 
-  const voice = getVoiceDirectory();
-  if (!voice.exists) {
-    voice.create({ intermediates: true, idempotent: true });
+export function getVideoThumbDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'video-thumbs');
+}
+
+function ensureDir(dir: Directory): void {
+  if (!dir.exists) {
+    dir.create({ intermediates: true, idempotent: true });
   }
-  const drafts = getDraftDirectory();
-  if (!drafts.exists) {
-    drafts.create({ intermediates: true, idempotent: true });
+}
+
+export function ensureMediaDirectories(): void {
+  try {
+    ensureDir(getVoiceDirectory());
+    ensureDir(getDraftDirectory());
+    ensureDir(getVideoDirectory());
+    ensureDir(getVideoThumbDirectory());
+  } catch {
+    // Web / restricted environments may not support all document paths.
   }
 }
 
 export function voiceFile(fileName: string): File {
   return new File(getVoiceDirectory(), fileName);
+}
+
+export function videoFile(fileName: string): File {
+  return new File(getVideoDirectory(), fileName);
+}
+
+export function videoThumbFile(fileName: string): File {
+  return new File(getVideoThumbDirectory(), fileName);
 }
 
 export function availableDiskBytes(): number | null {
@@ -49,3 +58,5 @@ export function availableDiskBytes(): number | null {
 
 /** Minimum free space caution threshold (5 MB). */
 export const LOW_STORAGE_BYTES = 5 * 1024 * 1024;
+
+export const isNativeCameraSupported = Platform.OS === 'ios' || Platform.OS === 'android';

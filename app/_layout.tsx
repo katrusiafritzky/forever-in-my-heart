@@ -61,7 +61,7 @@ export default function RootLayout() {
         <Stack.Screen name="our-story" options={{ title: 'Our Story' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="features/voice" options={{ title: 'My Voice Journal' }} />
-        <Stack.Screen name="features/video" options={{ title: 'Video memories' }} />
+        <Stack.Screen name="features/video" options={{ title: 'My Video Memories' }} />
         <Stack.Screen name="features/letters" options={{ title: 'Letters' }} />
         <Stack.Screen name="features/soundtrack" options={{ title: 'Soundtrack' }} />
         <Stack.Screen name="features/moments-together" options={{ title: 'Moments Together' }} />

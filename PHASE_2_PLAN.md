@@ -15,14 +15,15 @@
 | Critical blockers for starting 2A | **None** |
 | Founder device smoke (iOS/Android) | **NOT TESTED** — not a code blocker; required for final 2A acceptance sign-off |
 
-**Verdict:** Proceed with **Phase 2A — My Voice Journal** only. Stop for approval before 2B–2F.
+**Verdict (original):** Proceed with **Phase 2A** first. Stop for approval before each later milestone.  
+**Status (2026-12-14):** 2A accepted on device · 2B implemented — **stop for founder approval before 2C**.
 
 ## Milestone sequence (stop after each)
 
 | ID | Milestone | Gate |
 |---|---|---|
-| **2A** | My Voice Journal — record, save, reopen, play, export original | Founder approval |
-| **2B** | My Video Memories | Founder approval |
+| **2A** | My Voice Journal — record, save, reopen, play, export original | **Accepted** |
+| **2B** | My Video Memories | **Implemented — awaiting founder approval** |
 | **2C** | Moments Together (photos) | Founder approval |
 | **2D** | Letters From My Heart | Founder approval |
 | **2E** | The Soundtrack of My Life | Founder approval |

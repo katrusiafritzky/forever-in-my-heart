@@ -58,3 +58,9 @@
 **Decision:** Implement voice with `expo-audio` (SDK 58), metadata in `expo-sqlite`, originals under document `media/voice/`, export via `expo-sharing`.  
 **Why:** Matches blueprint local-first durable storage; avoids cache eviction; keeps cloud/billing off.  
 **Date:** 2026-12-14.
+
+## D-012 — Phase 2B uses expo-camera + expo-video + document directory
+
+**Decision:** Implement video with `expo-camera` (record), `expo-image-picker` (import), `expo-video` (playback), `expo-video-thumbnails` (native thumbs), SQLite `video_memories` v2, originals under document `media/video/`.  
+**Why:** Same local-first pattern as 2A; no cloud; no social share-to-feed features.  
+**Date:** 2026-12-14.

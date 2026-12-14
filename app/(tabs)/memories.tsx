@@ -60,7 +60,11 @@ export default function MemoriesScreen() {
           title="My Voice Journal"
           subtitle="Record · save · play · export (local)"
         />
-        <FeatureLink href="/features/video" title="Video memories" subtitle="Phase 2 placeholder" />
+        <FeatureLink
+          href="/features/video"
+          title="My Video Memories"
+          subtitle="Record · import · play · export (local)"
+        />
         <FeatureLink href="/features/letters" title="Letters From My Heart" subtitle="Phase 2" />
         <FeatureLink href="/features/soundtrack" title="Soundtrack of My Life" subtitle="Phase 2" />
         <FeatureLink href="/features/moments-together" title="Moments Together" subtitle="Phase 2" />

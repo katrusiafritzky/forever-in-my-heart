@@ -1,5 +1,18 @@
 # Testing — Forever in My Heart
 
+## Phase 2B (2026-12-14)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | **PASS** |
+| `npm run lint` | **PASS** |
+| `npx expo-doctor` | **PASS** (20/20) |
+| `npx expo export --platform web` | **PASS** |
+
+### Founder device checklist (required for 2B acceptance)
+
+See `PHASE_2B_REPORT.md` — record/import → save → force-close → reopen → play → export original outside the app.
+
 ## Phase 2A (2026-12-14)
 
 | Command | Result |
@@ -9,9 +22,9 @@
 | `npx expo-doctor` | **PASS** (20/20) |
 | `npx expo export --platform web` | **PASS** |
 
-### Founder device checklist (required for 2A acceptance)
+### Founder device checklist (2A)
 
-See `PHASE_2A_REPORT.md` — record → save → force-close → reopen → play → export original outside the app.
+See `PHASE_2A_REPORT.md` — founder confirmed working on device.
 
 ## Phase 1.1 / Phase 1
 

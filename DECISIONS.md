@@ -38,5 +38,17 @@
 
 ## D-008 — Phase 1 complete; proceed to Phase 2
 
-**Decision:** Founder accepted Phase 1 (“finish it off”). PR #1 merged to `main` on 2026-12-14. Next work is Phase 2 voice record → save → reopen → play → export only.  
+**Decision:** Founder accepted Phase 1 (“finish it off”). PR #1 merged to `main` on 2026-12-14. Next work is Phase 2 voice record → save → reopen → play → export only — **after explicit founder approval** and Phase 1 audit corrections.  
 **Date:** 2026-12-14 (founder directed).
+
+## D-009 — SDK 58 Root HTML must include document context nodes
+
+**Decision:** Custom `app/+html.tsx` must call `useServerDocumentContext()` and render `htmlAttributes`, `bodyAttributes`, `headNodes`, and `bodyNodes`.  
+**Why:** Expo Router SDK 58 injects JS bundles and styles through `bodyNodes`/`headNodes`. Omitting them produced non-interactive static HTML (Phase 1 audit P0).  
+**Date:** 2026-12-14.
+
+## D-010 — Membership shows read-only approved prices
+
+**Decision:** Membership placeholder lists Forever / Forever Plus prices and tree entitlement notes without enabling checkout.  
+**Why:** Audit required approved prices reflected on existing pricing screens while keeping payments disabled.  
+**Date:** 2026-12-14.

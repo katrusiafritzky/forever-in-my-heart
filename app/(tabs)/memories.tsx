@@ -65,10 +65,18 @@ export default function MemoriesScreen() {
         <FeatureLink href="/features/life-story" title="My Life Story" subtitle="Phase 4" />
         <FeatureLink href="/features/kitchen" title="From My Kitchen" subtitle="Phase 4" />
         <FeatureLink href="/features/special-moments" title="Special Moments" subtitle="Phase 4/7" />
-        <FeatureLink href="/features/books" title="Digital memory books" subtitle="Phase 4" />
+        <FeatureLink
+          href="/features/books"
+          title="My Forever Keepsakes"
+          subtitle="Digital memory books — Phase 4"
+        />
         <FeatureLink href="/features/trees" title="Living Legacy Trees" subtitle="Phase 5" />
-        <FeatureLink href="/features/gift" title="Gift membership" subtitle="Phase 5" />
-        <FeatureLink href="/features/membership" title="Membership" subtitle="Phase 5" />
+        <FeatureLink href="/features/gift" title="Gift a Membership" subtitle="Phase 5" />
+        <FeatureLink
+          href="/features/membership"
+          title="Membership and Pricing"
+          subtitle="Phase 5 — prices listed, payments off"
+        />
         <FeatureLink href="/features/guardian" title="Trusted legacy guardian" subtitle="Phase 7" />
         <FeatureLink href="/our-story" title="Our Story & Inspiration" subtitle="Phase 1" />
       </View>

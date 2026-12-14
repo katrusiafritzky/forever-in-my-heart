@@ -5,6 +5,7 @@ import {
   View,
   type AccessibilityRole,
   type StyleProp,
+  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 
@@ -20,6 +21,7 @@ interface PrimaryButtonProps {
   disabled?: boolean;
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
   accessibilityRole?: AccessibilityRole;
 }
 
@@ -30,6 +32,7 @@ export function PrimaryButton({
   disabled = false,
   accessibilityHint,
   style,
+  labelStyle,
   accessibilityRole = 'button',
 }: PrimaryButtonProps) {
   const { highContrast, reducedMotion } = useAccessibility();
@@ -73,7 +76,7 @@ export function PrimaryButton({
         style,
       ]}>
       <View style={styles.inner}>
-        <AppText variant="subtitle" weight="semibold" tone={textTone}>
+        <AppText variant="subtitle" weight="semibold" tone={textTone} style={labelStyle}>
           {label}
         </AppText>
       </View>

@@ -8,10 +8,11 @@ export default function TreesPlaceholder() {
       phase="Phase 5"
       summary={`${brand.treesTagline} Partner planting, purchases, and certificates are disabled until owner approval and contracts. No live planting claims.`}
       plannedActions={[
-        'Dedication',
+        'Dedication (person, pet, or occasion)',
         'Optional photo',
-        'Preview (clearly marked)',
-        'Entitlement / optional purchase',
+        'Preview certificate (clearly marked preview)',
+        'Complimentary tree with Forever / Plus one-time purchases (incl. gifts) and Plus annual',
+        'Optional additional trees — proposed $9.99 each',
         'Status & certificate export',
       ]}
     />

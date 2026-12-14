@@ -1,6 +1,6 @@
 import { Link, type Href } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 
 import { useAccessibility } from '@/lib/accessibility/AccessibilityContext';
 import { colors, spacing, touchTarget } from '@/theme/tokens';
@@ -27,9 +27,12 @@ export function FeatureLink({ href, title, subtitle, accessibilityHint }: Featur
           styles.row,
           {
             borderColor: highContrast ? colors.highContrastBorder : colors.signatureSage,
-            backgroundColor: highContrast ? colors.white : colors.white,
+            backgroundColor: colors.white,
             opacity: pressed && !reducedMotion ? 0.9 : 1,
           },
+          Platform.OS === 'web'
+            ? ({ textDecorationLine: 'none' } as Record<string, string>)
+            : undefined,
         ]}>
         <AppText variant="subtitle" weight="semibold">
           {title}

@@ -71,9 +71,9 @@ export default function RootLayout() {
         <Stack.Screen name="features/kitchen" options={{ title: 'From My Kitchen' }} />
         <Stack.Screen name="features/special-moments" options={{ title: 'Special Moments' }} />
         <Stack.Screen name="features/trees" options={{ title: 'Living Legacy Trees' }} />
-        <Stack.Screen name="features/gift" options={{ title: 'Gift membership' }} />
+        <Stack.Screen name="features/gift" options={{ title: 'Gift a Membership' }} />
         <Stack.Screen name="features/membership" options={{ title: 'Membership' }} />
-        <Stack.Screen name="features/books" options={{ title: 'Memory books' }} />
+        <Stack.Screen name="features/books" options={{ title: 'My Forever Keepsakes' }} />
         <Stack.Screen name="features/guardian" options={{ title: 'Legacy guardian' }} />
         <Stack.Screen name="+not-found" />
       </Stack>

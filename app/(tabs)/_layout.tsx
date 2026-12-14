@@ -1,7 +1,7 @@
-import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
 import React from 'react';
 
+import { TabIcon } from '@/components/ui/TabIcon';
 import { useAccessibility } from '@/lib/accessibility/AccessibilityContext';
 import { colors, touchTarget } from '@/theme/tokens';
 
@@ -38,10 +38,10 @@ export default function TabLayout() {
           title: 'Home',
           tabBarAccessibilityLabel: 'Home tab',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'house.fill', android: 'home', web: 'home' }}
-              tintColor={color}
-              size={26}
+            <TabIcon
+              color={color}
+              symbol={{ ios: 'house.fill', android: 'home', web: 'home' }}
+              fallback="⌂"
             />
           ),
         }}
@@ -52,10 +52,10 @@ export default function TabLayout() {
           title: 'Memories',
           tabBarAccessibilityLabel: 'Memories tab',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'heart.fill', android: 'favorite', web: 'favorite' }}
-              tintColor={color}
-              size={26}
+            <TabIcon
+              color={color}
+              symbol={{ ios: 'heart.fill', android: 'favorite', web: 'favorite' }}
+              fallback="♡"
             />
           ),
         }}
@@ -66,10 +66,11 @@ export default function TabLayout() {
           title: 'Create',
           tabBarAccessibilityLabel: 'Create tab',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'plus.circle.fill', android: 'add_circle', web: 'add_circle' }}
-              tintColor={color}
+            <TabIcon
+              color={color}
               size={28}
+              symbol={{ ios: 'plus.circle.fill', android: 'add_circle', web: 'add_circle' }}
+              fallback="＋"
             />
           ),
         }}
@@ -80,10 +81,10 @@ export default function TabLayout() {
           title: 'Loved Ones',
           tabBarAccessibilityLabel: 'Loved Ones tab',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'person.2.fill', android: 'group', web: 'group' }}
-              tintColor={color}
-              size={26}
+            <TabIcon
+              color={color}
+              symbol={{ ios: 'person.2.fill', android: 'group', web: 'group' }}
+              fallback="☺"
             />
           ),
         }}
@@ -94,10 +95,10 @@ export default function TabLayout() {
           title: 'Account',
           tabBarAccessibilityLabel: 'Account tab',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'gearshape.fill', android: 'settings', web: 'settings' }}
-              tintColor={color}
-              size={26}
+            <TabIcon
+              color={color}
+              symbol={{ ios: 'gearshape.fill', android: 'settings', web: 'settings' }}
+              fallback="⚙"
             />
           ),
         }}

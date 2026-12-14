@@ -33,8 +33,8 @@ export default function AccountScreen() {
         <FeatureLink href="/our-story" title="Our Story" subtitle="Mission & inspiration" />
         <FeatureLink
           href="/features/membership"
-          title="Membership"
-          subtitle="Placeholder — Phase 5 (no payments)"
+          title="Membership and Pricing"
+          subtitle="Placeholder — Phase 5 (prices listed, no payments)"
         />
         <FeatureLink
           href="/features/storage"

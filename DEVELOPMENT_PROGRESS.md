@@ -1,8 +1,8 @@
 # Development progress — Forever in My Heart
 
-## Current phase: 2 — Core memories (next)
+## Current phase: 1 corrections complete → awaiting Phase 2 approval
 
-Phase 1 Foundation is **complete** (merged to `main` 2026-12-14).
+Phase 1 Foundation is **complete** (merged to `main` 2026-12-14). Audit corrections for web hydration and pricing clarity applied **2026-12-14**. Do **not** start Phase 2 until the founder explicitly approves.
 
 ## Phase 1 — Foundation (complete — 2026-12-14)
 

@@ -1,6 +1,6 @@
 # Local storage architecture — Forever in My Heart
 
-**Status:** Phase 2A (voice) + 2B (video) + 2C (photos) implemented · expandable for later media types  
+**Status:** Phase 2A–2D (voice, video, photos, letters) implemented · expandable for later media types  
 **Cost:** Local-only · $0 cloud
 
 ## Principles
@@ -23,6 +23,8 @@
     video-thumbs/    # Generated thumbnails (Phase 2B, native)
     photos/          # Saved photo originals (Phase 2C)
     photo-thumbs/    # Browse thumbnails (Phase 2C; originals untouched)
+    letters/         # Letter attachments (Phase 2D)
+    letter-exports/  # Generated text/PDF export copies (Phase 2D)
   SQLite: fimh_local.db
 ```
 
@@ -87,6 +89,20 @@
 | `photo_albums` | Title, description, timestamps |
 | `photo_memories` | Original path, thumb, caption, story, a11y description, date, loved-one, album link, favorite, storage status |
 
+## Letter save flow (2D)
+
+1. Create/update letter metadata + body text in SQLite (`letters`).
+2. Optional attachments copy into `media/letters/{id}{ext}` with rows in `letter_attachments`.
+3. Text/PDF exports write under `media/letter-exports/` then share/download (originals untouched).
+4. Delivery/scheduling is intentionally not implemented.
+
+### `letters` / `letter_attachments` (v4)
+
+| Table | Purpose |
+|---|---|
+| `letters` | Title, body, recipient, occasion, draft/complete, favorite, storage status |
+| `letter_attachments` | handwriting_photo / photo / voice / video originals linked to a letter |
+
 ## Security & limitations (honest)
 
 | Protection | Reality |
@@ -107,6 +123,7 @@
 
 ## Future (not built)
 
-- Letter / music tables and folders under `media/`
+- Music tables and folders under `media/`
 - ZIP export + restore (Phase 2F / 3)
 - Cloud sync with explicit `pending` / `uploading` / `verified` states
+- Letter email / scheduled / legacy delivery (Phase 7+ after legal/security)

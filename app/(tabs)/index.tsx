@@ -70,6 +70,16 @@ export default function HomeScreen() {
         Opens Moments Together — take or import photos, albums, and export on this device (not
         cloud-backed-up).
       </AppText>
+      <PrimaryButton
+        label="Write a letter"
+        variant="secondary"
+        onPress={() => router.push('/features/letters')}
+        accessibilityHint="Opens Letters From My Heart"
+      />
+      <AppText variant="caption" tone="muted">
+        Opens Letters From My Heart — write, draft, attach, and export on this device (not
+        cloud-backed-up). Delivery features are not available yet.
+      </AppText>
 
       <View style={styles.section}>
         <AppText variant="subtitle" weight="semibold">

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 — Phase 2D Letters From My Heart (2026-12-14)
+
+- Write/dictate letters with recipient categories, occasions, drafts, preview, and favorites.
+- Attach handwriting photos, photographs, video, and voice files; durable SQLite v4 + `media/letters/`.
+- Export readable text and branded printable PDF; export original attachments.
+- Explicit notice that email/scheduled/legacy delivery is not available.
+- Docs: `PHASE_2D_REPORT.md`.
+
 ## 0.2.2 — Phase 2C Moments Together (2026-12-14)
 
 - Take or import photographs (multi-select), create albums, captions, stories, dates, loved-one labels, and accessible descriptions.

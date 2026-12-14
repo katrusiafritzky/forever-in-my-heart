@@ -2,7 +2,7 @@
   "expo": {
     "name": "Forever in My Heart",
     "slug": "forever-in-my-heart",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "foreverinmyheart",
@@ -63,13 +63,14 @@
       "expo-sqlite",
       "expo-sharing",
       "expo-asset",
-      "expo-video"
+      "expo-video",
+      "expo-document-picker"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
-      "phase": "2c-moments-together",
+      "phase": "2d-letters-from-my-heart",
       "costPolicy": "local-only-zero-spend"
     }
   }

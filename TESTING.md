@@ -1,5 +1,18 @@
 # Testing — Forever in My Heart
 
+## Phase 2D (2026-12-14)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | **PASS** |
+| `npm run lint` | **PASS** |
+| `npx expo-doctor` | **PASS** (20/20) |
+| `npx expo export --platform web` | **PASS** |
+
+### Founder device checklist (required for 2D acceptance)
+
+See `PHASE_2D_REPORT.md` — draft → force-close → reopen → attach → export text/PDF outside the app.
+
 ## Phase 2C (2026-12-14)
 
 | Command | Result |

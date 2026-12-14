@@ -70,3 +70,9 @@
 **Decision:** Implement Moments Together with `expo-image-picker` (capture + multi-import), `expo-image-manipulator` (browse thumbs only), SQLite v3 albums/photos, originals under document `media/photos/`.  
 **Why:** Preserve original image quality; keep private local-first storage; albums organize without cloud.  
 **Date:** 2026-12-14.
+
+## D-014 — Phase 2D letters are local text + attachments; no delivery
+
+**Decision:** Letters store body text in SQLite; attachments under `media/letters/`; export via text + `expo-print` PDF; dictation via system keyboard; delivery/scheduling/legacy release stay unavailable with clear UI copy.  
+**Why:** Matches ethics (private memories, no premature delivery claims) and $0 local-first policy.  
+**Date:** 2026-12-14.

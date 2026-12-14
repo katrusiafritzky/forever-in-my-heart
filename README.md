@@ -2,7 +2,7 @@
 
 Private home for authentic memories. **Your Story Matters.** / **Because love never says goodbye.**
 
-**Phase 2C — Moments Together** is implemented locally (**0.2.2**): take or import photos, albums, captions/stories, and export originals. Voice (2A) and video (2B) are also live. **No cloud or billing.** Please complete the device checklist in `PHASE_2C_REPORT.md` before approving Phase 2D. Plan: `PHASE_2_PLAN.md`.
+**Phase 2D — Letters From My Heart** is implemented locally (**0.2.3**): write/dictate, drafts, attachments, text/PDF export. Voice, video, and photos (2A–2C) are also live. **No cloud, billing, or letter delivery.** Please complete the device checklist in `PHASE_2D_REPORT.md` before approving Phase 2E. Plan: `PHASE_2_PLAN.md`.
 
 Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html). Progress: [`DEVELOPMENT_PROGRESS.md`](DEVELOPMENT_PROGRESS.md).
 
@@ -37,6 +37,7 @@ Do **not** run EAS cloud builds or paid services unless the founder approves spe
 | My Voice Journal (2A) | Complete — local record / save / play / export |
 | My Video Memories (2B) | Complete — local record / import / play / export |
 | Moments Together (2C) | Complete — local take / import / albums / export |
+| Letters From My Heart (2D) | Complete — local write / draft / attach / export |
 | Later Phase 2+ feature screens | Reachable placeholders |
 | Auth, cloud backup, payments | **Not built** |
 

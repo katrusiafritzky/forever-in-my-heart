@@ -26,6 +26,14 @@ export function getPhotoThumbDirectory(): Directory {
   return new Directory(Paths.document, 'media', 'photo-thumbs');
 }
 
+export function getLetterDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'letters');
+}
+
+export function getLetterExportDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'letter-exports');
+}
+
 function ensureDir(dir: Directory): void {
   if (!dir.exists) {
     dir.create({ intermediates: true, idempotent: true });
@@ -40,6 +48,8 @@ export function ensureMediaDirectories(): void {
     ensureDir(getVideoThumbDirectory());
     ensureDir(getPhotoDirectory());
     ensureDir(getPhotoThumbDirectory());
+    ensureDir(getLetterDirectory());
+    ensureDir(getLetterExportDirectory());
   } catch {
     // Web / restricted environments may not support all document paths.
   }
@@ -63,6 +73,14 @@ export function photoFile(fileName: string): File {
 
 export function photoThumbFile(fileName: string): File {
   return new File(getPhotoThumbDirectory(), fileName);
+}
+
+export function letterAttachmentFile(fileName: string): File {
+  return new File(getLetterDirectory(), fileName);
+}
+
+export function letterExportFile(fileName: string): File {
+  return new File(getLetterExportDirectory(), fileName);
 }
 
 export function availableDiskBytes(): number | null {

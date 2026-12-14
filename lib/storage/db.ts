@@ -105,6 +105,44 @@ async function migrate(db: SQLite.SQLiteDatabase) {
       PRAGMA user_version = 3;
     `);
   }
+
+  const afterV3 = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const v3 = afterV3?.user_version ?? 0;
+
+  if (v3 < 4) {
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS letters (
+        id TEXT PRIMARY KEY NOT NULL,
+        title TEXT NOT NULL,
+        body_text TEXT NOT NULL DEFAULT '',
+        recipient_label TEXT,
+        recipient_category TEXT,
+        occasion TEXT,
+        status TEXT NOT NULL DEFAULT 'draft',
+        favorite INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        storage_status TEXT NOT NULL DEFAULT 'saved_on_device'
+      );
+      CREATE TABLE IF NOT EXISTS letter_attachments (
+        id TEXT PRIMARY KEY NOT NULL,
+        letter_id TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        title TEXT,
+        mime_type TEXT NOT NULL,
+        file_name TEXT NOT NULL,
+        relative_path TEXT NOT NULL,
+        byte_size INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (letter_id) REFERENCES letters(id) ON DELETE CASCADE
+      );
+      CREATE INDEX IF NOT EXISTS idx_letter_updated ON letters(updated_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_letter_status ON letters(status);
+      CREATE INDEX IF NOT EXISTS idx_letter_favorite ON letters(favorite);
+      CREATE INDEX IF NOT EXISTS idx_letter_attach ON letter_attachments(letter_id);
+      PRAGMA user_version = 4;
+    `);
+  }
 }
 
 /** Opens the local SQLite database (singleton). */

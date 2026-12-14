@@ -17,8 +17,8 @@ export default function CreateScreen() {
         Create
       </AppText>
       <AppText variant="body">
-        Choose what you would like to create. Voice, video, and photos can be saved on this device
-        now.
+        Choose what you would like to create. Voice, video, photos, and letters can be saved on this
+        device now.
       </AppText>
       <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
         <FeatureLink
@@ -39,7 +39,12 @@ export default function CreateScreen() {
           subtitle="Moments Together — take or import on this device"
           accessibilityHint="Opens Moments Together"
         />
-        <FeatureLink href="/features/letters" title="Letter" subtitle="Phase 2 placeholder" />
+        <FeatureLink
+          href="/features/letters"
+          title="Letter"
+          subtitle="Letters From My Heart — write or dictate on this device"
+          accessibilityHint="Opens Letters From My Heart"
+        />
         <FeatureLink href="/features/soundtrack" title="Song dedication" subtitle="Phase 2" />
         <FeatureLink href="/features/kitchen" title="Recipe" subtitle="Phase 4 placeholder" />
         <FeatureLink href="/features/life-story" title="Life story response" subtitle="Phase 4" />

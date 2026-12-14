@@ -1,8 +1,14 @@
 # Known issues
 
+## Phase 2F
+
+- Full vault acceptance needs founder Expo Go testing.
+- Complete ZIP backup/restore is intentionally not available (Phase 3).
+- Vault labels are overlays; feature screens remain the place for deep edits.
+- Storage directory sizes may be approximate on some platforms/web.
+
 ## Phase 2E
 
-- Full soundtrack acceptance needs founder Expo Go testing.
 - Spotify playlist sync / API is intentionally unavailable.
 - Opening music links depends on device apps/browser availability.
 - Voice dedication uses a file picker (not an inline recorder).
@@ -33,10 +39,10 @@
 
 ## By design / deferred
 
-- Vault ZIP / centralized vault — Phase 2F.
+- Complete ZIP backup/restore + cloud sync — Phase 3.
 - Spotify API playlist sync — future provider approval.
 - Letter email / scheduled / legacy delivery — later (security + legal).
-- Sign-in, cloud backup, quotas, payments — Phase 3+.
+- Sign-in, quotas, payments — Phase 3+.
 - Living Legacy Trees planting — Phase 5 / partner approval.
 - Founder personal story — pending consent.
 
@@ -47,6 +53,7 @@
 - Phase 2C Moments Together placeholder — replaced in 0.2.2.
 - Phase 2D Letters placeholder — replaced in 0.2.3.
 - Phase 2E Soundtrack placeholder — replaced in 0.2.4.
+- Phase 2F Vault/Storage placeholders — replaced in 0.2.5.
 
 ## Do not interpret as bugs
 

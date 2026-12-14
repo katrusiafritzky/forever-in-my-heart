@@ -1,6 +1,6 @@
 # Local storage architecture — Forever in My Heart
 
-**Status:** Phase 2A–2E (voice, video, photos, letters, soundtrack) implemented · expandable for vault  
+**Status:** Phase 2A–2F (voice, video, photos, letters, soundtrack, vault) implemented · ZIP restore Phase 3  
 **Cost:** Local-only · $0 cloud
 
 ## Principles
@@ -27,6 +27,7 @@
     letter-exports/  # Generated text/PDF export copies (Phase 2D)
     soundtrack/      # Covers + personal dedication media (Phase 2E; never commercial tracks)
     soundtrack-exports/ # Metadata export copies (Phase 2E)
+    vault-exports/   # Vault index / Phase 3 ZIP notes (Phase 2F)
   SQLite: fimh_local.db
 ```
 
@@ -131,9 +132,17 @@
 | `soundtrack_songs` | Title/artist/album, HTTPS service link, dedication, sort order |
 | `soundtrack_attachments` | Personal photo/voice/video dedications only |
 
+### Vault meta (v6)
+
+| Table | Purpose |
+|---|---|
+| `vault_item_meta` | Optional vault title/description/tags overlays keyed by memory id + kind |
+
+Vault browse aggregates existing repositories; it does not duplicate media bytes.
+
 ## Future (not built)
 
-- ZIP export + restore (Phase 2F / 3)
+- Complete organized ZIP archive + restore (Phase 3)
 - Cloud sync with explicit `pending` / `uploading` / `verified` states
 - Letter email / scheduled / legacy delivery (Phase 7+ after legal/security)
 - Spotify API playlist sync (provider approval required)

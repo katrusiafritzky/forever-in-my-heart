@@ -1,35 +1,31 @@
 # Development progress — Forever in My Heart
 
-## Current phase: 2E — The Soundtrack of My Life (awaiting founder device sign-off)
+## Current phase: 2F — Private Memory Vault (awaiting founder device sign-off)
 
-Phase 2A–2D complete/proceeded. Phase 2E soundtrack implemented locally (0.2.4). **Stop — wait for founder approval before Phase 2F.**
+Phase 2A–2E complete/proceeded. Phase 2F vault implemented locally (0.2.5). **Stop — wait for founder approval before Phase 2G audit.**
 
-## Phase 2A — My Voice Journal (complete)
+## Phase 2A–2E
 
-## Phase 2B — My Video Memories (complete)
+Voice, video, photos, letters, soundtrack — complete/proceeded.
 
-## Phase 2C — Moments Together (complete)
-
-## Phase 2D — Letters From My Heart (complete — proceeded)
-
-## Phase 2E — The Soundtrack of My Life (implemented — 2026-12-14)
+## Phase 2F — Private Memory Vault (implemented — 2026-12-14)
 
 | Milestone | Status |
 |---|---|
-| Collections + suggested starters + covers | **Implemented** |
-| Songs, reorder, dedications, loved-one labels | **Implemented** |
-| HTTPS music-service links + safe open | **Implemented** |
-| Personal dedication media (not commercial audio) | **Implemented** |
-| Metadata export | **Implemented** |
-| Automated typecheck / lint / expo-doctor / web export | **PASS** |
+| Aggregate local library (2A–2E) | **Implemented** |
+| Search / filter / sort / favorites / tags | **Implemented** |
+| Storage usage + honest statuses | **Implemented** |
+| Index + individual exports | **Implemented** |
+| ZIP restore deferred to Phase 3 (clearly labeled) | **Implemented** |
+| Automated checks | **PASS** |
 | Founder device acceptance | **Pending** |
 
-See `PHASE_2E_REPORT.md` and `LOCAL_STORAGE_ARCHITECTURE.md`.
+See `PHASE_2F_REPORT.md`.
 
 ## Next (only after approval)
 
-Phase 2F — My Private Memory Vault.
+Phase 2G — Phase 2 audit.
 
 ## Cost
 
-**$0** additional spend through Phase 2E (Expo Go / local tools only).
+**$0** additional spend through Phase 2F.

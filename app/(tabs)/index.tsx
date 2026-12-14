@@ -119,7 +119,7 @@ export default function HomeScreen() {
         <FeatureLink
           href="/features/vault"
           title="Private Memory Vault"
-          subtitle="Placeholder — Phase 2/3"
+          subtitle="Local library · search · export"
         />
         <FeatureLink href="/our-story" title="Our Story" subtitle="Mission & inspiration" />
       </View>

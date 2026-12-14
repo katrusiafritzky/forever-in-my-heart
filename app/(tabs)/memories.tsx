@@ -80,8 +80,16 @@ export default function MemoriesScreen() {
           title="Moments Together"
           subtitle="Take · import · albums · export (local)"
         />
-        <FeatureLink href="/features/vault" title="Private Memory Vault" subtitle="Phase 2/3" />
-        <FeatureLink href="/features/storage" title="Storage & downloads" subtitle="Phase 2/3" />
+        <FeatureLink
+          href="/features/vault"
+          title="Private Memory Vault"
+          subtitle="Search · filter · export index (local)"
+        />
+        <FeatureLink
+          href="/features/storage"
+          title="Storage & downloads"
+          subtitle="Local usage · exports · no cloud quota"
+        />
         <FeatureLink href="/features/life-story" title="My Life Story" subtitle="Phase 4" />
         <FeatureLink href="/features/kitchen" title="From My Kitchen" subtitle="Phase 4" />
         <FeatureLink href="/features/special-moments" title="Special Moments" subtitle="Phase 4/7" />

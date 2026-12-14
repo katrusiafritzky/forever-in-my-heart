@@ -196,6 +196,25 @@ async function migrate(db: SQLite.SQLiteDatabase) {
       PRAGMA user_version = 5;
     `);
   }
+
+  const afterV5 = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const v5 = afterV5?.user_version ?? 0;
+
+  if (v5 < 6) {
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS vault_item_meta (
+        memory_id TEXT NOT NULL,
+        memory_kind TEXT NOT NULL,
+        custom_title TEXT,
+        custom_description TEXT,
+        tags TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (memory_id, memory_kind)
+      );
+      CREATE INDEX IF NOT EXISTS idx_vault_meta_kind ON vault_item_meta(memory_kind);
+      PRAGMA user_version = 6;
+    `);
+  }
 }
 
 /** Opens the local SQLite database (singleton). */

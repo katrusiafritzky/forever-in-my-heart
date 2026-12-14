@@ -2,7 +2,7 @@
   "expo": {
     "name": "Forever in My Heart",
     "slug": "forever-in-my-heart",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "foreverinmyheart",
@@ -70,7 +70,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "phase": "2e-soundtrack-of-my-life",
+      "phase": "2f-private-memory-vault",
       "costPolicy": "local-only-zero-spend"
     }
   }

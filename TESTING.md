@@ -1,5 +1,18 @@
 # Testing — Forever in My Heart
 
+## Phase 2F (2026-12-14)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | **PASS** |
+| `npm run lint` | **PASS** |
+| `npx expo-doctor` | **PASS** (20/20) |
+| `npx expo export --platform web` | **PASS** |
+
+### Founder device checklist (required for 2F acceptance)
+
+See `PHASE_2F_REPORT.md` — browse/filter vault → export item → export index → confirm storage usage.
+
 ## Phase 2E (2026-12-14)
 
 | Command | Result |

@@ -82,3 +82,9 @@
 **Decision:** Soundtrack collections store titles/artists/HTTPS service links + personal dedication media; never download or redistribute copyrighted commercial audio; no Spotify API until approved.  
 **Why:** Copyright-safe, $0, private local-first music memory feature.  
 **Date:** 2026-12-14.
+
+## D-016 — Phase 2F vault aggregates locals; ZIP restore waits for Phase 3
+
+**Decision:** Private Memory Vault reads existing Phase 2 repositories, adds optional vault meta overlays, exports index/individual originals, and documents ZIP architecture without claiming restore/backup completeness.  
+**Why:** Gives a unified library now while keeping cloud/ZIP restore honest for Phase 3.  
+**Date:** 2026-12-14.

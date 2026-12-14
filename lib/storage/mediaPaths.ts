@@ -42,6 +42,10 @@ export function getSoundtrackExportDirectory(): Directory {
   return new Directory(Paths.document, 'media', 'soundtrack-exports');
 }
 
+export function getVaultExportDirectory(): Directory {
+  return new Directory(Paths.document, 'media', 'vault-exports');
+}
+
 function ensureDir(dir: Directory): void {
   if (!dir.exists) {
     dir.create({ intermediates: true, idempotent: true });
@@ -60,6 +64,7 @@ export function ensureMediaDirectories(): void {
     ensureDir(getLetterExportDirectory());
     ensureDir(getSoundtrackDirectory());
     ensureDir(getSoundtrackExportDirectory());
+    ensureDir(getVaultExportDirectory());
   } catch {
     // Web / restricted environments may not support all document paths.
   }
@@ -99,6 +104,10 @@ export function soundtrackFile(fileName: string): File {
 
 export function soundtrackExportFile(fileName: string): File {
   return new File(getSoundtrackExportDirectory(), fileName);
+}
+
+export function vaultExportFile(fileName: string): File {
+  return new File(getVaultExportDirectory(), fileName);
 }
 
 export function availableDiskBytes(): number | null {

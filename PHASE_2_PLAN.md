@@ -16,7 +16,7 @@
 | Founder device smoke (iOS/Android) | **NOT TESTED** — not a code blocker; required for final 2A acceptance sign-off |
 
 **Verdict (original):** Proceed with **Phase 2A** first. Stop for approval before each later milestone.  
-**Status (2026-12-14):** 2A–2D proceeded · 2E implemented — **stop for founder approval before 2F**.
+**Status (2026-12-14):** 2A–2E proceeded · 2F implemented — **stop for founder approval before 2G**.
 
 ## Milestone sequence (stop after each)
 
@@ -26,8 +26,8 @@
 | **2B** | My Video Memories | **Accepted (proceeded)** |
 | **2C** | Moments Together (photos) | **Accepted (proceeded)** |
 | **2D** | Letters From My Heart | **Accepted (proceeded)** |
-| **2E** | The Soundtrack of My Life | **Implemented — awaiting founder approval** |
-| **2F** | My Private Memory Vault | Founder approval |
+| **2E** | The Soundtrack of My Life | **Accepted (proceeded)** |
+| **2F** | My Private Memory Vault | **Implemented — awaiting founder approval** |
 | **2G** | Phase 2 audit | Founder approval before Phase 3 |
 
 ## Phase 2A technical approach

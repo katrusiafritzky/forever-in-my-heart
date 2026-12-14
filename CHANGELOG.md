@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5 — Phase 2F Private Memory Vault (2026-12-14)
+
+- Central local vault across voice, video, photos, letters, soundtrack, and dedications.
+- Search, category/favorites/loved-one/date filters, sorting, vault labels/tags.
+- Storage usage screen + vault index export + per-item original/metadata export.
+- ZIP complete backup/restore clearly deferred to Phase 3. Docs: `PHASE_2F_REPORT.md`.
+
 ## 0.2.4 — Phase 2E The Soundtrack of My Life (2026-12-14)
 
 - Private music collections with suggested starters, covers, song metadata, reorder, and dedications.

@@ -2,7 +2,7 @@
 
 Private home for authentic memories. **Your Story Matters.** / **Because love never says goodbye.**
 
-**Phase 2E — The Soundtrack of My Life** is implemented locally (**0.2.4**): collections, HTTPS music links, dedications, metadata export. Voice/video/photos/letters (2A–2D) are also live. **No cloud, billing, commercial music copies, or Spotify API sync.** Please complete the device checklist in `PHASE_2E_REPORT.md` before approving Phase 2F. Plan: `PHASE_2_PLAN.md`.
+**Phase 2F — Private Memory Vault** is implemented locally (**0.2.5**): unified local library, search/filters, storage usage, index + item exports. Phases 2A–2E are also live. **No cloud, no paid essential exports, no ZIP restore yet (Phase 3).** Please complete the device checklist in `PHASE_2F_REPORT.md` before approving Phase 2G. Plan: `PHASE_2_PLAN.md`.
 
 Planning authority: [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). Wireframes: [`design/screens.html`](design/screens.html). Progress: [`DEVELOPMENT_PROGRESS.md`](DEVELOPMENT_PROGRESS.md).
 
@@ -39,6 +39,7 @@ Do **not** run EAS cloud builds or paid services unless the founder approves spe
 | Moments Together (2C) | Complete — local take / import / albums / export |
 | Letters From My Heart (2D) | Complete — local write / draft / attach / export |
 | The Soundtrack of My Life (2E) | Complete — collections / links / dedications / export |
+| Private Memory Vault (2F) | Complete — local library / search / export index |
 | Later Phase 2+ feature screens | Reachable placeholders |
 | Auth, cloud backup, payments | **Not built** |
 
